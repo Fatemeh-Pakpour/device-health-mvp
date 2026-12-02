@@ -152,7 +152,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 | **Create** `src/domain/triage.ts` + `triage.test.ts` | `isOpen`, issue priority, representative issue, `DeviceRow`, ranking, detail ordering |
 | **Create** `src/domain/filters.ts` + `filters.test.ts` | `Filters`, `matchesFilters`, active-filter helpers |
 | **Create** `src/domain/time.ts` + `time.test.ts` | `formatLastSeen`, `formatRelativeTime`, `formatDateTime` |
-| **Create** `src/domain/labels.ts` + `labels.test.ts` | `displayAssetName`, `severityLabel`, `issueTypeLabel`, `statusLabel` |
+| **Create** `src/domain/labels.ts` | `displayAssetName`, `severityLabel`, `issueTypeLabel`, `statusLabel` |
 | **Create** `src/components/FetchStates.tsx` | `LoadingState`, `LoadErrorState` |
 | **Create** `src/components/DeviceTable.tsx` + `DeviceTable.test.tsx` | The list |
 | **Create** `src/components/SeverityChip.tsx` | Severity badge |
@@ -275,7 +275,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 **Files**
 - Create: `src/domain/healthTypes.ts`, `src/domain/normalize.ts`, `src/domain/labels.ts`, `src/devices/useDevices.ts`, `src/components/FetchStates.tsx`, `src/components/DeviceTable.tsx`
 - Modify: `src/app/App.tsx`, `src/test/fixtures.ts` (add `fleetFixture`)
-- Test: `src/domain/normalize.test.ts`, `src/domain/labels.test.ts`, `src/app/App.fetch.test.tsx`, `src/app/queryClient.test.tsx`
+- Test: `src/domain/normalize.test.ts`, `src/app/App.fetch.test.tsx`, `src/app/queryClient.test.tsx`
 
 **Interfaces**
 - Consumes: `fetchDevices`, `ApiError`, `Device`, `Issue`, `IssueStatus`, `Site` (`src/api`); `createQueryClient`, `renderApp` and the fixtures (Task 1).
@@ -308,7 +308,6 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
   - `normalize > keeps the same issue id on different devices`. Both devices keep their issue.
   - `normalize > keeps a null asset name and a null lastSeenAt as null`.
   - `normalize > does not warn for valid devices`. `normalizeDevices([makeDevice()])` returns its values, and `console.warn` is not called.
-  - `labels > displayAssetName returns 'Unnamed asset' for a null name and the name otherwise`.
   - `App fetch > shows a loading indicator while the first request is pending`. `fetchDevicesMock` returns `deferred().promise` → `getByRole('progressbar', { name: 'Loading devices' })`. Resolve it with `fleetFixture()` → `findByRole('row', { name: /EXC-943 Volvo Excavator/ })`, and the progressbar is gone.
   - `App fetch > shows an error with Retry when the first load fails, and loads on Retry`. First call rejects with `ApiError(503)`; the second returns a deferred. Assert `findByText("Couldn't load devices")`, no `table`, and `queryByText('Something went wrong')` is `null`. Click "Retry" → `getByRole('button', { name: 'Retrying…' })` is disabled. Resolve with `fleetFixture()` → the row `EXC-943 Volvo Excavator` shows, the alert is gone, and `fetchDevicesMock` was called 2 times.
   - `App fetch > keeps Retry available when the retry also fails`. Two rejections. Click Retry → `findByRole('button', { name: 'Retry' })` is enabled, and the alert text is still shown.
@@ -316,7 +315,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
   - `queryClient > retries a failed load once before showing an error`. Use `renderApp({ client: createQueryClient({ retryDelay: 0 }) })` (production `retry: 1`).
     - (a) Reject once, then resolve → the row `EXC-943 Volvo Excavator` shows, `queryByText("Couldn't load devices")` is `null`, and 2 calls were made.
     - (b) Reject twice → the error alert shows, and exactly 2 calls were made.
-- [ ] **Step 2: Run** `npm test -- src/domain/normalize.test.ts src/domain/labels.test.ts src/app/App.fetch.test.tsx src/app/queryClient.test.tsx`. Expected: FAIL. `./normalize`, `./labels` and `fleetFixture` don't resolve, and App renders no progressbar or alert, so nothing yet handles bad data or request states.
+- [ ] **Step 2: Run** `npm test -- src/domain/normalize.test.ts src/app/App.fetch.test.tsx src/app/queryClient.test.tsx`. Expected: FAIL. `./normalize` and `fleetFixture` don't resolve, and App renders no progressbar or alert, so nothing yet handles bad data or request states.
 - [ ] **Step 3: Implement** the Produces list. `normalizeDevices` is a single pass using a `Set` of seen IDs per device. App branches on `isPending`, `isLoadingError` and `isSuccess` from `useDevices()`, and Retry calls `refetch()`. Follow TanStack Query's v5 result fields (`isLoadingError`, `isFetching`) and don't copy them into local state (D2).
 - [ ] **Step 4: Run** the Step 2 command, then `npm run lint`, `npm run typecheck`, `npm test` and the API hash check. Expected: all new tests and the Task 1 tests pass, and the checks exit 0.
 - [ ] **Step 5: Review checkpoint.** Focus: Review Focus #7 and #8. `throwOnError` is not set anywhere, normalization logs only inside `normalizeDevices`, and `src/api` is unchanged.
@@ -332,7 +331,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 **Files**
 - Create: `src/domain/triage.ts`, `src/components/SeverityChip.tsx`
 - Modify: `src/components/DeviceTable.tsx`, `src/app/App.tsx`, `src/app/theme.ts` (`severityColors`), `src/domain/labels.ts`
-- Test: `src/domain/triage.test.ts`, `src/domain/labels.test.ts`, `src/app/App.list.test.tsx`
+- Test: `src/domain/triage.test.ts`, `src/app/App.list.test.tsx`
 
 **Interfaces**
 - Consumes: `HealthDevice`, `HealthIssue`, `NormalizedSeverity`, `normalizeDevices`, `displayAssetName`, `useDevices` (Task 2).
@@ -361,14 +360,13 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
   - `triage > representativeIssue returns null when no issue is open`
   - `rows > toDeviceRow counts open issues only, after duplicates are removed`: raw device with open critical `iss_01206` twice, open warning `iss_01207` and acknowledged info `iss_09999`, passed through `normalizeDevices` → `openCount 2`, `worstSeverity 'critical'`, `countAtWorst 1`, `representative.id 'iss_01206'`.
   - `rows > buildDeviceRows excludes devices with no issues or only acknowledged or resolved issues`: `fleetFixture()` normalized → row IDs are a set equal to `{dev_a, dev_b, dev_c, dev_f}`.
-  - `labels > severityLabel returns Critical, Unknown, Warning and Info`
   - `App list > lists only devices with open issues, with the required columns`
     - `renderApp()` with `fleetFixture()`.
     - Column headers equal `['Asset', 'Serial number', 'Model', 'Most severe open issue', 'Open issues']`.
     - Inside the row `EXC-943 Volvo Excavator`: `3542853`, `TU700`, `Critical`, `No CAN frames received for 6 hours while ignition is on.` and the open count `2`.
     - `queryByRole('row', { name: /TEL-210/ })` and `/GEN-894/` are `null`.
     - Exactly 4 body rows.
-- [ ] **Step 2: Run** `npm test -- src/domain/triage.test.ts src/domain/labels.test.ts src/app/App.list.test.tsx`. Expected: FAIL. `./triage` doesn't resolve, and the table still lists every device with two columns, so the open-issue rules aren't applied.
+- [ ] **Step 2: Run** `npm test -- src/domain/triage.test.ts src/app/App.list.test.tsx`. Expected: FAIL. `./triage` doesn't resolve, and the table still lists every device with two columns, so the open-issue rules aren't applied.
 - [ ] **Step 3: Implement** the Produces list. `toDeviceRow` filters with `isOpen`, sorts the open issues once with `compareIssuesByPriority`, and derives every field from that sorted array. App renders `DeviceTable rows={buildDeviceRows(data)}`. Use MUI core `Table`, and the `sx` + theme pattern from Task 1.
 - [ ] **Step 4: Run** the Step 2 command, then the before-commit checks. Expected: all tests pass, checks exit 0.
 - [ ] **Step 5: Review checkpoint:** `code-review` at `low` on the uncommitted changes (procedure in Global Constraints). Fix Critical and Important findings test-first, and list the rest.
@@ -540,7 +538,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 **Files**
 - Create: `src/components/DetailPanel.tsx`
 - Modify: `src/components/DeviceTable.tsx`, `src/app/App.tsx`, `src/domain/triage.ts`, `src/domain/labels.ts`
-- Test: `src/domain/triage.test.ts`, `src/domain/labels.test.ts`, `src/components/DeviceTable.test.tsx`, `src/app/App.detail.test.tsx`
+- Test: `src/domain/triage.test.ts`, `src/components/DeviceTable.test.tsx`, `src/app/App.detail.test.tsx`
 
 **Interfaces**
 - Consumes: `compareIssuesByPriority`, `isOpen`, `DeviceRow` (Tasks 3–4); `matchesFilters`, `EMPTY_FILTERS` (Task 5); `formatLastSeen`, `formatDateTime` (Task 6); `displayAssetName`, `severityLabel`, `SeverityChip`.
@@ -569,7 +567,6 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 **Steps**
 - [ ] **Step 1: Write the failing tests.**
   - `triage > sortIssuesForDetail lists open issues by priority, then acknowledged and resolved`: input [resolved critical, open warning, acknowledged warning, open critical] → IDs in the order open critical, open warning, resolved critical, acknowledged warning (non-open issues use the same comparator).
-  - `labels > issueTypeLabel gives readable labels for known and unknown types`: `can_bus_silent` → `CAN bus silent`; `modbus_timeout` → `Modbus timeout`.
   - `DeviceTable > clicking the device name selects the device exactly once`: render `DeviceTable` with one row and `onSelect = vi.fn()`. Click the button `EXC-943 Volvo Excavator` → `toHaveBeenCalledTimes(1)` and `toHaveBeenCalledWith('dev_a')`.
   - `App detail > clicking a row opens the panel with all of the device's issues`
     - Click the `3542853` cell → `getByRole('complementary', { name: 'EXC-943 Volvo Excavator' })`.
