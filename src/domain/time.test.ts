@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatLastSeen } from './time'
+import { formatDetectedAt, formatLastSeen } from './time'
 
 const now = Date.parse('2026-12-02T09:00:00Z')
 const options = { locale: 'en-GB', timeZone: 'UTC' }
@@ -43,5 +43,16 @@ describe('formatLastSeen', () => {
     expect(formatLastSeen(ago(5 * 60_000), now, options).text).toBe('5 minutes ago')
     expect(formatLastSeen(ago(3 * 3_600_000), now, options).text).toBe('3 hours ago')
     expect(formatLastSeen(ago(2 * 86_400_000), now, options).text).toBe('2 days ago')
+  })
+})
+
+describe('formatDetectedAt', () => {
+  it('shows the detection date and time', () => {
+    expect(formatDetectedAt('2026-12-02T09:10:00Z', options)).toBe('Detected 2 Dec 2026, 09:10')
+  })
+
+  it("shows 'Detected time unavailable' for an unparseable timestamp instead of throwing", () => {
+    expect(formatDetectedAt('not-a-date', options)).toBe('Detected time unavailable')
+    expect(formatDetectedAt('', options)).toBe('Detected time unavailable')
   })
 })

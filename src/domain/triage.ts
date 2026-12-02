@@ -36,6 +36,13 @@ function openIssuesByPriority(device: HealthDevice): HealthIssue[] {
   return device.issues.filter(isOpen).sort(compareIssuesByPriority)
 }
 
+/** Detail panel order: every open issue by priority, then acknowledged and resolved by the same rule (D3). */
+export function sortIssuesForDetail(issues: HealthIssue[]): HealthIssue[] {
+  const open = issues.filter(isOpen).sort(compareIssuesByPriority)
+  const notOpen = issues.filter((issue) => !isOpen(issue)).sort(compareIssuesByPriority)
+  return [...open, ...notOpen]
+}
+
 export function representativeIssue(device: HealthDevice): HealthIssue | null {
   return openIssuesByPriority(device)[0] ?? null
 }

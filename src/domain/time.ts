@@ -36,6 +36,12 @@ export function formatDateTime(iso: string, options: FormatOptions = {}): string
   }).format(new Date(iso))
 }
 
+/** Issue detection time for the detail panel. Intl throws on an invalid date, so check before formatting. */
+export function formatDetectedAt(iso: string, options: FormatOptions = {}): string {
+  if (Number.isNaN(Date.parse(iso))) return 'Detected time unavailable'
+  return `Detected ${formatDateTime(iso, options)}`
+}
+
 /** Valid timestamps are never clamped: a time past the skew tolerance is shown as-is and flagged. */
 export function formatLastSeen(iso: string | null, now: number, options: FormatOptions = {}): LastSeenDisplay {
   const time = iso === null ? Number.NaN : Date.parse(iso)

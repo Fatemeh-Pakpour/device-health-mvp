@@ -9,6 +9,7 @@ import {
   compareRows,
   isOpen,
   representativeIssue,
+  sortIssuesForDetail,
   toDeviceRow,
   type DeviceRow,
 } from './triage'
@@ -96,6 +97,22 @@ describe('triage', () => {
     )
 
     expect(picked).toBeNull()
+  })
+
+  it('sortIssuesForDetail lists open issues by priority, then acknowledged and resolved', () => {
+    const sorted = sortIssuesForDetail([
+      issue('iss_resolved_critical', 'critical', { status: 'resolved' }),
+      issue('iss_open_warning', 'warning'),
+      issue('iss_ack_warning', 'warning', { status: 'acknowledged' }),
+      issue('iss_open_critical', 'critical'),
+    ])
+
+    expect(sorted.map((item) => item.id)).toEqual([
+      'iss_open_critical',
+      'iss_open_warning',
+      'iss_resolved_critical',
+      'iss_ack_warning',
+    ])
   })
 })
 

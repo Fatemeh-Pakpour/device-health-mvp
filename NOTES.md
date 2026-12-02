@@ -40,3 +40,10 @@
 - Relative times re-render every 30 s from a `useNow` clock, without refetching.
 - Refresh state comes only from query state: "Updating…" and a disabled Refresh button while fetching, "Updated X ago" otherwise.
 - Surprise: in TanStack Query v5 a failed refetch sets status to `error` but keeps the data, so the list renders whenever data exists (not on `isSuccess`). A failed refresh shows a warning banner and keeps rows, filters and "Updated X ago" for the last good data. The full-page load error only appears when there is no data, so the two can't show together.
+
+## Task 7: detail panel
+- Click a row, or press Enter or Space on the asset-name button, to open a side panel (below the list on narrow screens). It shows the device details and **every** issue: open ones first by priority, then acknowledged and resolved ones. Closed issues use muted text (the theme's secondary colour, about 5.7:1 contrast) and a written status label, so colour isn't the only cue. Severity chips stay at full strength: an earlier opacity-based dimming dropped the critical chip's white text to about 3.1:1, below WCAG AA.
+- Focus: opening moves focus to the panel heading, and closing returns it to the row's name button, or to the search field if the row isn't listed. Only a user action moves focus; background refreshes never do.
+- The selected device is looked up in the full data, not the filtered list. Filtering it out keeps the panel open with "This machine is hidden by your current filters." If a successful refresh no longer contains it, the panel says "This machine is no longer available". A failed refresh keeps the panel as it was. If a refresh leaves it with no open issues, its row leaves the list and the panel says "This machine has no open issues, so it isn't in the list."
+- Unknown issue types from the backend are shown sentence-cased (`modbus_timeout` → "Modbus timeout"). Known types have fixed labels that the type checker forces to cover every API type.
+- An issue with an unparseable `detectedAt` shows "Detected time unavailable" in the panel. `Intl.DateTimeFormat` throws on an invalid date, which had crashed the whole screen into the error boundary.

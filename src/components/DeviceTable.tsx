@@ -1,3 +1,4 @@
+import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Table from '@mui/material/Table'
 import TableBody from '@mui/material/TableBody'
@@ -14,6 +15,8 @@ import { SeverityChip } from './SeverityChip'
 interface DeviceTableProps {
   rows: DeviceRow[]
   now: number
+  selectedDeviceId: string | null
+  onSelect: (id: string) => void
 }
 
 function LastSeenCell({ iso, now }: { iso: string | null; now: number }) {
@@ -30,7 +33,7 @@ function LastSeenCell({ iso, now }: { iso: string | null; now: number }) {
   )
 }
 
-export function DeviceTable({ rows, now }: DeviceTableProps) {
+export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTableProps) {
   return (
     <TableContainer>
       <Table aria-label="Devices with open issues">
@@ -45,23 +48,49 @@ export function DeviceTable({ rows, now }: DeviceTableProps) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map(({ device, representative, openCount }) => (
-            <TableRow key={device.id}>
-              <TableCell>{displayAssetName(device)}</TableCell>
-              <TableCell>{device.serialNumber}</TableCell>
-              <TableCell>{device.model}</TableCell>
-              <TableCell>
-                {representative && (
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <SeverityChip severity={representative.severity} />
-                    <span>{representative.message}</span>
-                  </Stack>
-                )}
-              </TableCell>
-              <TableCell align="right">{openCount}</TableCell>
-              <LastSeenCell iso={device.lastSeenAt} now={now} />
-            </TableRow>
-          ))}
+          {rows.map(({ device, representative, openCount }) => {
+            const selected = device.id === selectedDeviceId
+            return (
+              <TableRow
+                key={device.id}
+                hover
+                selected={selected}
+                onClick={() => onSelect(device.id)}
+                sx={{ cursor: 'pointer' }}
+              >
+                <TableCell>
+                  {/* The keyboard path into the panel; the row click is a mouse convenience (D11). */}
+                  <Link
+                    component="button"
+                    type="button"
+                    id={`device-${device.id}-button`}
+                    aria-controls="device-detail-panel"
+                    aria-expanded={selected}
+                    underline="hover"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      onSelect(device.id)
+                    }}
+                    sx={{ textAlign: 'left', fontWeight: selected ? 600 : undefined }}
+                  >
+                    {displayAssetName(device)}
+                  </Link>
+                </TableCell>
+                <TableCell>{device.serialNumber}</TableCell>
+                <TableCell>{device.model}</TableCell>
+                <TableCell>
+                  {representative && (
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <SeverityChip severity={representative.severity} />
+                      <span>{representative.message}</span>
+                    </Stack>
+                  )}
+                </TableCell>
+                <TableCell align="right">{openCount}</TableCell>
+                <LastSeenCell iso={device.lastSeenAt} now={now} />
+              </TableRow>
+            )
+          })}
         </TableBody>
       </Table>
     </TableContainer>
