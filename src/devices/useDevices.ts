@@ -4,10 +4,8 @@ import { normalizeDevices } from '../domain/normalize'
 
 export const DEVICES_QUERY_KEY = ['devices'] as const
 
-/**
- * Loaded on first fetch, not at startup: mockApi bundles devices.json (~180 kB), which a real
- * backend would send over the network. This keeps it out of the main chunk.
- */
+// Loaded separately on the first query to keep bundled mock data
+// out of the entry chunk.
 async function fetchDevices() {
   const { fetchDevices: fetchFromMockApi } = await import('../api/mockApi')
   return fetchFromMockApi()
