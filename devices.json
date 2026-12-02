@@ -1,0 +1,6121 @@
+{
+  "generatedAt": "2026-11-01T12:00:00Z",
+  "devices": [
+    {
+      "id": "dev_0001",
+      "serialNumber": "3542853",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-28T16:52:00Z",
+      "asset": {
+        "name": "GEN-328 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00001",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-24T00:52:00Z",
+          "message": "No CAN frames received for 6 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00002",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-13T09:52:00Z",
+          "message": "No GPS fix for 5 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0002",
+      "serialNumber": "3488236",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-29T23:18:00Z",
+      "asset": {
+        "name": "BOO-877 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0003",
+      "serialNumber": "3494800",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:31:00Z",
+      "asset": {
+        "name": "EXC-967 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00003",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-14T17:31:00Z",
+          "message": "No GPS fix for 50 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0004",
+      "serialNumber": "3470765",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-11T12:00:00Z",
+      "asset": {
+        "name": "WHE-891 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00004",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-24T12:45:00Z",
+          "message": "Backup battery at 9%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00005",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-08T00:00:00Z",
+          "message": "Device has not reported for 13 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0005",
+      "serialNumber": "3548682",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T13:56:00Z",
+      "asset": {
+        "name": "GEN-941 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0006",
+      "serialNumber": "3547159",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T10:02:00Z",
+      "asset": {
+        "name": "GEN-758 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0007",
+      "serialNumber": "3500039",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-23T04:55:00Z",
+      "asset": {
+        "name": "WHE-508 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00006",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-10T10:55:00Z",
+          "message": "No CAN frames received for 21 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0008",
+      "serialNumber": "3588659",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-21T12:00:00Z",
+      "asset": {
+        "name": null,
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00203",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-27T18:00:00Z",
+          "message": "No CAN frames received for 25 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0009",
+      "serialNumber": "3495153",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T05:51:00Z",
+      "asset": {
+        "name": "SCI-961 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00008",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-30T19:51:00Z",
+          "message": "No GPS fix for 78 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0010",
+      "serialNumber": "3538326",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-25T14:27:00Z",
+      "asset": {
+        "name": "COM-999 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00009",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-13T20:27:00Z",
+          "message": "No CAN frames received for 18 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0011",
+      "serialNumber": "3554256",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-09T13:29:00Z",
+      "asset": {
+        "name": "COM-508 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00010",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-26T23:29:00Z",
+          "message": "CAN signal 'fuel_level' reported -3 %, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0012",
+      "serialNumber": "3575368",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-26T06:37:00Z",
+      "asset": {
+        "name": "TEL-169 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0013",
+      "serialNumber": "3428644",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T23:50:00Z",
+      "asset": {
+        "name": "EXC-114 Volvo Excavator (rented to subcontractor, return to Nordhavn Tunnel yard after phase 2 completes)",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_01196",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-22T10:00:00Z",
+          "message": "No GPS fix for 62 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0014",
+      "serialNumber": "3505130",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:13:00Z",
+      "asset": {
+        "name": "TEL-532 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00013",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-10-30T11:13:00Z",
+          "message": "No CAN frames received for 14 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00014",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-22T04:13:00Z",
+          "message": "Backup battery at 19%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0015",
+      "serialNumber": "3555984",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-10T05:58:00Z",
+      "asset": {
+        "name": "EXC-371 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00015",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-27T20:58:00Z",
+          "message": "No GPS fix for 39 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00016",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-27T17:58:00Z",
+          "message": "Backup battery at 5%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00017",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-22T01:58:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0016",
+      "serialNumber": "3482361",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T09:31:00Z",
+      "asset": {
+        "name": "EXC-352 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00018",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-28T00:31:00Z",
+          "message": "No GPS fix for 68 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0017",
+      "serialNumber": "3491490",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-31T23:06:00Z",
+      "asset": {
+        "name": "TEL-568 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00019",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-21T03:06:00Z",
+          "message": "No GPS fix for 11 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0018",
+      "serialNumber": "3428058",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-01T15:54:00Z",
+      "asset": {
+        "name": "EXC-548 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00020",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-09-25T23:54:00Z",
+          "message": "Firmware 65.10 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0019",
+      "serialNumber": "3544619",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-28T05:05:00Z",
+      "asset": {
+        "name": "GEN-315 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00021",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-10T12:05:00Z",
+          "message": "No GPS fix for 8 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00022",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-24T18:05:00Z",
+          "message": "Backup battery at 12%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0020",
+      "serialNumber": "3410458",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T09:03:00Z",
+      "asset": {
+        "name": "GEN-177 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00023",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-25T19:03:00Z",
+          "message": "No GPS fix for 57 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0021",
+      "serialNumber": "3462059",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-01T06:05:00Z",
+      "asset": {
+        "name": "Gravemaskine Ø-17 Søborg",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_01198",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-29T13:00:00Z",
+          "message": "No GPS fix for 54 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0022",
+      "serialNumber": "3459662",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-09-28T12:00:00Z",
+      "asset": {
+        "name": "Hubarbeitsbühne Süd Größe XL",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00024",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-04T08:45:00Z",
+          "message": "CAN signal 'fuel_level' reported -3 %, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00025",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-21T23:00:00Z",
+          "message": "Device has not reported for 32 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0023",
+      "serialNumber": "3446810",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-13T12:28:00Z",
+      "asset": {
+        "name": "Chargeuse Frontale Élan",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00026",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "resolved",
+          "detectedAt": "2026-09-24T18:28:00Z",
+          "message": "Firmware 25.2 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        },
+        {
+          "id": "iss_01199",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-29T10:00:00Z",
+          "message": "No GPS fix for 45 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0024",
+      "serialNumber": "3532939",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-09T15:21:00Z",
+      "asset": {
+        "name": "WHE-544 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00027",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-09-28T12:21:00Z",
+          "message": "No CAN frames received for 7 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00028",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-30T10:21:00Z",
+          "message": "Backup battery at 15%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00029",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-24T06:21:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0025",
+      "serialNumber": "3400106",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-31T15:38:00Z",
+      "asset": {
+        "name": "SCI-813 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00030",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-22T23:38:00Z",
+          "message": "Backup battery at 13%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0026",
+      "serialNumber": "3565921",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-30T13:01:00Z",
+      "asset": {
+        "name": "SCI-721 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00031",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-24T11:01:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0027",
+      "serialNumber": "3524554",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:09:00Z",
+      "asset": {
+        "name": "WHE-330 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0028",
+      "serialNumber": "3571981",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-30T04:35:00Z",
+      "asset": {
+        "name": "WHE-299 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0029",
+      "serialNumber": "3431813",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-27T05:09:00Z",
+      "asset": {
+        "name": "GEN-280 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0030",
+      "serialNumber": "3536655",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-09-21T16:48:00Z",
+      "asset": {
+        "name": "BOO-727 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00032",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-03T17:48:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0031",
+      "serialNumber": "3541597",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-31T01:00:00Z",
+      "asset": {
+        "name": "BOO-179 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0032",
+      "serialNumber": "3553112",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T03:48:00Z",
+      "asset": {
+        "name": "EXC-810 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00033",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-13T08:48:00Z",
+          "message": "No GPS fix for 55 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0033",
+      "serialNumber": "3505989",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T16:14:00Z",
+      "asset": {
+        "name": "GEN-106 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00034",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-25T23:14:00Z",
+          "message": "Backup battery at 19%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00035",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-16T09:14:00Z",
+          "message": "No GPS fix for 5 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0034",
+      "serialNumber": "3485813",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": null,
+      "asset": {
+        "name": "GEN-646 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_01200",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-22T02:00:00Z",
+          "message": "Device has not reported for 14 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0035",
+      "serialNumber": "3570853",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-11-01T10:12:00Z",
+      "asset": {
+        "name": "TEL-384 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00037",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-18T13:12:00Z",
+          "message": "Firmware 65.10 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0036",
+      "serialNumber": "3596064",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T00:26:00Z",
+      "asset": {
+        "name": "EXC-736 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00038",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-27T10:26:00Z",
+          "message": "No GPS fix for 61 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0037",
+      "serialNumber": "3573413",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-03T07:05:00Z",
+      "asset": {
+        "name": "GEN-692 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00039",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-01T02:05:00Z",
+          "message": "Backup battery at 11%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00040",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-09-25T21:05:00Z",
+          "message": "Firmware 25.4 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0038",
+      "serialNumber": "3463927",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-29T14:05:00Z",
+      "asset": {
+        "name": "SCI-112 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00041",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-16T10:05:00Z",
+          "message": "Firmware 3.2 is behind the recommended 3.4.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        },
+        {
+          "id": "iss_00042",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-11T23:05:00Z",
+          "message": "Backup battery at 17%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00043",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-23T15:05:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0039",
+      "serialNumber": "3455605",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-29T13:31:00Z",
+      "asset": {
+        "name": "COM-444 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0040",
+      "serialNumber": "3588763",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-11-01T10:49:00Z",
+      "asset": {
+        "name": "SCI-818 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0041",
+      "serialNumber": "3458090",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T09:54:00Z",
+      "asset": {
+        "name": "BOO-761 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0042",
+      "serialNumber": "3482719",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-29T12:00:00Z",
+      "asset": {
+        "name": "BOO-477 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00044",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-26T22:00:00Z",
+          "message": "Device has not reported for 19 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0043",
+      "serialNumber": "3494602",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T09:29:00Z",
+      "asset": {
+        "name": "EXC-383 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0044",
+      "serialNumber": "3489314",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:46:00Z",
+      "asset": {
+        "name": "TEL-146 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00045",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-22T10:46:00Z",
+          "message": "Backup battery at 13%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0045",
+      "serialNumber": "3431051",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:43:00Z",
+      "asset": {
+        "name": "TEL-941 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00046",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "resolved",
+          "detectedAt": "2026-10-30T15:43:00Z",
+          "message": "Firmware 25.2 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0046",
+      "serialNumber": "3554278",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T12:07:00Z",
+      "asset": {
+        "name": "WHE-331 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_01202",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-28T00:00:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0047",
+      "serialNumber": "3421282",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T11:34:00Z",
+      "asset": {
+        "name": "BOO-724 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0048",
+      "serialNumber": "3469351",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-28T03:02:00Z",
+      "asset": {
+        "name": "TEL-102 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00047",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-26T14:02:00Z",
+          "message": "No CAN frames received for 38 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0049",
+      "serialNumber": "3580532",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-31T12:40:00Z",
+      "asset": {
+        "name": "COM-330 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00048",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-22T03:40:00Z",
+          "message": "No CAN frames received for 41 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0050",
+      "serialNumber": "3513253",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-25T20:09:00Z",
+      "asset": {
+        "name": "SCI-652 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0051",
+      "serialNumber": "3487374",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-09-24T16:41:00Z",
+      "asset": {
+        "name": "GEN-193 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00049",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-05T02:41:00Z",
+          "message": "No GPS fix for 62 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00050",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-14T15:41:00Z",
+          "message": "No CAN frames received for 57 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0052",
+      "serialNumber": "3470007",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-16T09:12:00Z",
+      "asset": {
+        "name": "SCI-521 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00051",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-13T21:12:00Z",
+          "message": "No GPS fix for 42 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00052",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-07T13:12:00Z",
+          "message": "No CAN frames received for 67 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00053",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-30T03:12:00Z",
+          "message": "Backup battery at 18%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0053",
+      "serialNumber": "3403584",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:52:00Z",
+      "asset": {
+        "name": "WHE-224 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0054",
+      "serialNumber": "3584919",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-06T19:39:00Z",
+      "asset": {
+        "name": "WHE-572 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0055",
+      "serialNumber": "3572999",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-11-01T09:38:00Z",
+      "asset": {
+        "name": "SCI-567 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00054",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-12T10:38:00Z",
+          "message": "No GPS fix for 37 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00055",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-14T12:38:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0056",
+      "serialNumber": "3570922",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-30T05:30:00Z",
+      "asset": {
+        "name": "BOO-440 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00056",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-29T06:30:00Z",
+          "message": "Firmware 64.8 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        },
+        {
+          "id": "iss_00057",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-16T01:30:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0057",
+      "serialNumber": "3519780",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T19:18:00Z",
+      "asset": {
+        "name": "TEL-704 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0058",
+      "serialNumber": "3599072",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-01T03:15:00Z",
+      "asset": {
+        "name": "EXC-580 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00058",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-24T08:15:00Z",
+          "message": "No CAN frames received for 88 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0059",
+      "serialNumber": "3425806",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-19T03:32:00Z",
+      "asset": {
+        "name": null,
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00254",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-15T16:00:00Z",
+          "message": "No CAN frames received for 30 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0060",
+      "serialNumber": "3498262",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T11:48:00Z",
+      "asset": {
+        "name": "COM-129 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0061",
+      "serialNumber": "3460866",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:13:00Z",
+      "asset": {
+        "name": "BOO-798 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_01203",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-15T17:00:00Z",
+          "message": "No GPS fix for 75 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_01204",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-23T21:00:00Z",
+          "message": "Backup battery at 17%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0062",
+      "serialNumber": "3580961",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-29T17:29:00Z",
+      "asset": {
+        "name": "BOO-782 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_01205",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-31T16:00:00Z",
+          "message": "No CAN frames received for 63 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0063",
+      "serialNumber": "3471953",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T18:27:00Z",
+      "asset": {
+        "name": "SCI-973 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00061",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-14T01:27:00Z",
+          "message": "No GPS fix for 91 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0064",
+      "serialNumber": "3449841",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-31T01:35:00Z",
+      "asset": {
+        "name": "EXC-952 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0065",
+      "serialNumber": "3541402",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T04:27:00Z",
+      "asset": {
+        "name": "WHE-416 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00062",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-27T21:27:00Z",
+          "message": "No CAN frames received for 43 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0066",
+      "serialNumber": "3596348",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T16:43:00Z",
+      "asset": {
+        "name": "SCI-363 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00063",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-28T17:43:00Z",
+          "message": "Backup battery at 15%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00064",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-20T23:43:00Z",
+          "message": "No CAN frames received for 35 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0067",
+      "serialNumber": "3583783",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T09:07:00Z",
+      "asset": {
+        "name": "GEN-210 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00065",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-18T19:07:00Z",
+          "message": "No GPS fix for 80 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0068",
+      "serialNumber": "3540914",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T11:50:00Z",
+      "asset": {
+        "name": "SCI-146 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0069",
+      "serialNumber": "3516230",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-31T11:55:00Z",
+      "asset": {
+        "name": "TEL-529 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00066",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-16T17:55:00Z",
+          "message": "Backup battery at 5%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0070",
+      "serialNumber": "3432023",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T08:02:00Z",
+      "asset": {
+        "name": "BOO-657 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0071",
+      "serialNumber": "3434076",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:47:00Z",
+      "asset": {
+        "name": "COM-121 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00067",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-15T02:47:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00068",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-10-14T03:47:00Z",
+          "message": "No CAN frames received for 20 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0072",
+      "serialNumber": "3429792",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:56:00Z",
+      "asset": {
+        "name": "WHE-234 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00069",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-16T15:56:00Z",
+          "message": "No CAN frames received for 35 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0073",
+      "serialNumber": "3561246",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-08T22:18:00Z",
+      "asset": {
+        "name": "GEN-625 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0074",
+      "serialNumber": "3563661",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:17:00Z",
+      "asset": {
+        "name": "EXC-590 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00070",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-31T00:17:00Z",
+          "message": "Backup battery at 8%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0075",
+      "serialNumber": "3571629",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-24T23:41:00Z",
+      "asset": {
+        "name": "GEN-617 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0076",
+      "serialNumber": "3524326",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-01T12:00:00Z",
+      "asset": {
+        "name": "GEN-523 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_01206",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-13T11:00:00Z",
+          "message": "No CAN frames received for 27 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_01206",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-13T11:00:00Z",
+          "message": "No CAN frames received for 27 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_01207",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-18T01:00:00Z",
+          "message": "No GPS fix for 69 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0077",
+      "serialNumber": "3596682",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T10:24:00Z",
+      "asset": {
+        "name": "EXC-198 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00072",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-24T20:24:00Z",
+          "message": "No GPS fix for 44 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0078",
+      "serialNumber": "3572159",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-03T04:46:00Z",
+      "asset": {
+        "name": "BOO-419 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0079",
+      "serialNumber": "3489082",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T11:30:00Z",
+      "asset": {
+        "name": "BOO-476 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00073",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-19T11:30:00Z",
+          "message": "No GPS fix for 88 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00074",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-17T11:30:00Z",
+          "message": "Firmware 25.4 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0080",
+      "serialNumber": "3441263",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-23T01:03:00Z",
+      "asset": {
+        "name": "SCI-773 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00075",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-14T02:03:00Z",
+          "message": "No CAN frames received for 69 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0081",
+      "serialNumber": "3573523",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T11:19:00Z",
+      "asset": {
+        "name": "SCI-259 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0082",
+      "serialNumber": "3577790",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-31T17:28:00Z",
+      "asset": {
+        "name": "BOO-379 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0083",
+      "serialNumber": "3479015",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T11:03:00Z",
+      "asset": {
+        "name": "GEN-146 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0084",
+      "serialNumber": "3499669",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-29T13:06:00Z",
+      "asset": {
+        "name": "TEL-222 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0085",
+      "serialNumber": "3475894",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T10:18:00Z",
+      "asset": {
+        "name": "WHE-173 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00076",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-17T06:18:00Z",
+          "message": "No CAN frames received for 75 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0086",
+      "serialNumber": "3533820",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-21T15:13:00Z",
+      "asset": {
+        "name": "EXC-920 Takeuchi Excavator",
+        "brand": "Takeuchi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00077",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-10T10:13:00Z",
+          "message": "No CAN frames received for 33 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00078",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-05T00:13:00Z",
+          "message": "Backup battery at 14%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0087",
+      "serialNumber": "3551904",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-09-26T09:31:00Z",
+      "asset": {
+        "name": "GEN-894 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00079",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-13T12:31:00Z",
+          "message": "CAN signal 'fuel_level' reported -3 %, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00080",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-10T06:31:00Z",
+          "message": "No CAN frames received for 24 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0088",
+      "serialNumber": "3515922",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-30T13:51:00Z",
+      "asset": {
+        "name": "BOO-430 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0089",
+      "serialNumber": "3496662",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-30T14:38:00Z",
+      "asset": {
+        "name": "GEN-619 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_01208",
+          "type": "modbus_timeout",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-11-01T07:00:00Z",
+          "message": "MODBUS slave 3 did not answer within 2000 ms.",
+          "suggestedAction": "Check the MODBUS profile and RS-485 wiring."
+        }
+      ]
+    },
+    {
+      "id": "dev_0090",
+      "serialNumber": "3410753",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-08T10:36:00Z",
+      "asset": {
+        "name": "COM-708 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0091",
+      "serialNumber": "3490030",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-31T12:25:00Z",
+      "asset": {
+        "name": "BOO-587 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0092",
+      "serialNumber": "3577968",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-09T12:03:00Z",
+      "asset": {
+        "name": "GEN-140 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00081",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-30T18:03:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0093",
+      "serialNumber": "3557994",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T04:14:00Z",
+      "asset": {
+        "name": "WHE-196 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0094",
+      "serialNumber": "3486108",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-15T09:09:00Z",
+      "asset": {
+        "name": "COM-779 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00082",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-03T10:09:00Z",
+          "message": "Backup battery at 13%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0095",
+      "serialNumber": "3456149",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T06:31:00Z",
+      "asset": {
+        "name": "COM-620 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0096",
+      "serialNumber": "3442532",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:40:00Z",
+      "asset": {
+        "name": "SCI-258 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00083",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-19T17:40:00Z",
+          "message": "No GPS fix for 6 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0097",
+      "serialNumber": "3516444",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-09-28T17:14:00Z",
+      "asset": {
+        "name": "TEL-144 Merlo Telehandler",
+        "brand": "Merlo",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0098",
+      "serialNumber": "3442482",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:40:00Z",
+      "asset": {
+        "name": "WHE-344 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00084",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-21T16:40:00Z",
+          "message": "No GPS fix for 61 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0099",
+      "serialNumber": "3517786",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-29T15:24:00Z",
+      "asset": {
+        "name": "COM-153 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00085",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-13T08:24:00Z",
+          "message": "No CAN frames received for 17 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0100",
+      "serialNumber": "3531598",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T09:17:00Z",
+      "asset": {
+        "name": "TEL-207 Manitou Telehandler Hamburg-Elbbrücken-Nordabschnitt-Baufeld-3-Ersatzmaschine",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_01197",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-21T04:00:00Z",
+          "message": "Backup battery at 16%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0101",
+      "serialNumber": "3598925",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-24T23:47:00Z",
+      "asset": {
+        "name": "SCI-329 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00086",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-10T02:47:00Z",
+          "message": "CAN signal 'fuel_level' reported -3 %, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0102",
+      "serialNumber": "3559614",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:54:00Z",
+      "asset": {
+        "name": "GEN-119 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0103",
+      "serialNumber": "3565663",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T02:29:00Z",
+      "asset": {
+        "name": "WHE-408 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00087",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-19T08:29:00Z",
+          "message": "No GPS fix for 10 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0104",
+      "serialNumber": "3533070",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-18T13:15:00Z",
+      "asset": {
+        "name": "WHE-101 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00088",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-07T07:15:00Z",
+          "message": "Firmware 25.4 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0105",
+      "serialNumber": "3417710",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-17T22:57:00Z",
+      "asset": {
+        "name": "WHE-750 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0106",
+      "serialNumber": "3579485",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-22T11:26:00Z",
+      "asset": {
+        "name": "SCI-145 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0107",
+      "serialNumber": "3452289",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:02:00Z",
+      "asset": {
+        "name": "BOO-164 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0108",
+      "serialNumber": "3493578",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-09-25T05:13:00Z",
+      "asset": {
+        "name": "EXC-584 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0109",
+      "serialNumber": "3536125",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-29T21:21:00Z",
+      "asset": {
+        "name": "COM-918 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00089",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-22T00:21:00Z",
+          "message": "Backup battery at 19%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0110",
+      "serialNumber": "3573256",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T11:13:00Z",
+      "asset": {
+        "name": "SCI-716 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0111",
+      "serialNumber": "3495239",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-01T12:00:00Z",
+      "asset": {
+        "name": "SCI-806 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00090",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-17T04:00:00Z",
+          "message": "Device has not reported for 6 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0112",
+      "serialNumber": "3569125",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T10:07:00Z",
+      "asset": {
+        "name": "WHE-794 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0113",
+      "serialNumber": "3473056",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-29T19:35:00Z",
+      "asset": {
+        "name": "SCI-257 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00091",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-21T07:35:00Z",
+          "message": "No CAN frames received for 19 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0114",
+      "serialNumber": "3419412",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T16:56:00Z",
+      "asset": {
+        "name": "TEL-630 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00092",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-29T01:56:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0115",
+      "serialNumber": "3478631",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-04T11:16:00Z",
+      "asset": {
+        "name": "BOO-783 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0116",
+      "serialNumber": "3529504",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T11:28:00Z",
+      "asset": {
+        "name": "COM-329 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0117",
+      "serialNumber": "3504375",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T09:38:00Z",
+      "asset": {
+        "name": "EXC-578 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0118",
+      "serialNumber": "3544520",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-31T22:56:00Z",
+      "asset": {
+        "name": "GEN-943 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00093",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-29T04:56:00Z",
+          "message": "Backup battery at 15%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0119",
+      "serialNumber": "3442458",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:45:00Z",
+      "asset": {
+        "name": "GEN-989 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0120",
+      "serialNumber": "3549982",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-09-24T12:00:00Z",
+      "asset": {
+        "name": "SCI-390 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00094",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-20T20:00:00Z",
+          "message": "Device has not reported for 13 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        },
+        {
+          "id": "iss_00095",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-06T21:00:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00096",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-09-10T14:00:00Z",
+          "message": "Firmware 25.4 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0121",
+      "serialNumber": "3588314",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T09:15:00Z",
+      "asset": {
+        "name": "BOO-396 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00097",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-29T00:15:00Z",
+          "message": "Firmware 25.2 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        },
+        {
+          "id": "iss_00098",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-19T10:15:00Z",
+          "message": "Backup battery at 14%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0122",
+      "serialNumber": "3561317",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-09-30T12:00:00Z",
+      "asset": {
+        "name": "SCI-878 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00099",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-09-24T07:00:00Z",
+          "message": "Device has not reported for 9 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0123",
+      "serialNumber": "3503086",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T10:39:00Z",
+      "asset": {
+        "name": "BOO-838 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00100",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-31T22:39:00Z",
+          "message": "No GPS fix for 65 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0124",
+      "serialNumber": "3576297",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T02:06:00Z",
+      "asset": {
+        "name": "WHE-461 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0125",
+      "serialNumber": "3563379",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-03T12:00:00Z",
+      "asset": {
+        "name": "BOO-541 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00101",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-25T18:00:00Z",
+          "message": "Device has not reported for 38 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        },
+        {
+          "id": "iss_00102",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-17T04:00:00Z",
+          "message": "No CAN frames received for 51 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0126",
+      "serialNumber": "3533463",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T10:33:00Z",
+      "asset": {
+        "name": "GEN-482 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0127",
+      "serialNumber": "3535136",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-29T16:20:00Z",
+      "asset": {
+        "name": "BOO-240 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0128",
+      "serialNumber": "3496562",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T16:09:00Z",
+      "asset": {
+        "name": "TEL-502 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00103",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-20T12:09:00Z",
+          "message": "No GPS fix for 64 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0129",
+      "serialNumber": "3571859",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T05:22:00Z",
+      "asset": {
+        "name": "SCI-415 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0130",
+      "serialNumber": "3550095",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-22T18:36:00Z",
+      "asset": {
+        "name": "COM-636 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0131",
+      "serialNumber": "3531548",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-10T16:57:00Z",
+      "asset": {
+        "name": "GEN-421 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_01210",
+          "type": "can_signal_out_of_range",
+          "severity": null,
+          "status": "open",
+          "detectedAt": "2026-10-17T16:00:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0132",
+      "serialNumber": "3588986",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-17T12:00:00Z",
+      "asset": {
+        "name": "COM-312 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00104",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-03T01:00:00Z",
+          "message": "Device has not reported for 24 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0133",
+      "serialNumber": "3589179",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T16:15:00Z",
+      "asset": {
+        "name": "GEN-352 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00105",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-18T17:15:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0134",
+      "serialNumber": "3587207",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T10:31:00Z",
+      "asset": {
+        "name": "SCI-938 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0135",
+      "serialNumber": "3428633",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-03T22:08:00Z",
+      "asset": {
+        "name": "EXC-319 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0136",
+      "serialNumber": "3523837",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T09:16:00Z",
+      "asset": {
+        "name": "WHE-331 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0137",
+      "serialNumber": "3409777",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-10T12:00:00Z",
+      "asset": {
+        "name": "EXC-768 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00106",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-29T02:00:00Z",
+          "message": "Device has not reported for 39 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0138",
+      "serialNumber": "3429529",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-24T12:00:00Z",
+      "asset": {
+        "name": "TEL-906 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00107",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-25T05:34:00Z",
+          "message": "No CAN frames received for 79 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00108",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-18T16:00:00Z",
+          "message": "Device has not reported for 11 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0139",
+      "serialNumber": "3401790",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-03T15:50:00Z",
+      "asset": {
+        "name": "SCI-114 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00109",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-01T18:50:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00110",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-26T17:50:00Z",
+          "message": "No GPS fix for 25 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0140",
+      "serialNumber": "3579850",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-17T14:19:00Z",
+      "asset": {
+        "name": "SCI-437 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00111",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-11T00:19:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0141",
+      "serialNumber": "3596014",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-31T03:05:00Z",
+      "asset": {
+        "name": "WHE-729 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0142",
+      "serialNumber": "3429414",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-11-01T09:09:00Z",
+      "asset": {
+        "name": null,
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00337",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-22T14:00:00Z",
+          "message": "No CAN frames received for 49 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0143",
+      "serialNumber": "3552868",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-24T05:03:00Z",
+      "asset": {
+        "name": "EXC-268 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0144",
+      "serialNumber": "3521209",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-08T17:04:00Z",
+      "asset": {
+        "name": "BOO-564 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0145",
+      "serialNumber": "3490316",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:59:00Z",
+      "asset": {
+        "name": "GEN-936 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0146",
+      "serialNumber": "3573484",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T11:51:00Z",
+      "asset": {
+        "name": "GEN-583 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00113",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-24T10:51:00Z",
+          "message": "Backup battery at 16%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0147",
+      "serialNumber": "3590060",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-14T12:00:00Z",
+      "asset": {
+        "name": "COM-650 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00114",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-21T01:19:00Z",
+          "message": "No CAN frames received for 88 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00115",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-08T14:00:00Z",
+          "message": "Device has not reported for 25 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0148",
+      "serialNumber": "3408801",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:55:00Z",
+      "asset": {
+        "name": "COM-884 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0149",
+      "serialNumber": "3508412",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T10:07:00Z",
+      "asset": {
+        "name": "BOO-511 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00116",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-20T02:07:00Z",
+          "message": "No CAN frames received for 39 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00117",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-18T07:07:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0150",
+      "serialNumber": "3448202",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-13T19:49:00Z",
+      "asset": {
+        "name": "SCI-669 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00118",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-10T14:49:00Z",
+          "message": "No GPS fix for 91 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0151",
+      "serialNumber": "3486576",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:23:00Z",
+      "asset": {
+        "name": "COM-978 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_01211",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-24T07:00:00Z",
+          "message": "No CAN frames received for 41 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_01212",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-31T02:00:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_01213",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-16T23:00:00Z",
+          "message": "Device has not reported for 21 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        },
+        {
+          "id": "iss_01214",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-23T05:00:00Z",
+          "message": "Backup battery at 14%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_01215",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-16T11:00:00Z",
+          "message": "No GPS fix for 45 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_01216",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-27T15:00:00Z",
+          "message": "Firmware 25.2 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0152",
+      "serialNumber": "3487284",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-11-01T01:58:00Z",
+      "asset": {
+        "name": "GEN-648 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00120",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-21T19:58:00Z",
+          "message": "No GPS fix for 11 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0153",
+      "serialNumber": "3570058",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-27T20:12:00Z",
+      "asset": {
+        "name": "SCI-864 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00121",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-19T17:12:00Z",
+          "message": "Backup battery at 13%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0154",
+      "serialNumber": "3594314",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-15T12:00:00Z",
+      "asset": {
+        "name": "SCI-609 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00122",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-10-03T11:00:00Z",
+          "message": "Device has not reported for 29 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0155",
+      "serialNumber": "3589676",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-30T11:58:00Z",
+      "asset": {
+        "name": "TEL-256 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00123",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-14T04:58:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0156",
+      "serialNumber": "3497832",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-21T02:59:00Z",
+      "asset": {
+        "name": "GEN-273 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00124",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-12T06:59:00Z",
+          "message": "No CAN frames received for 87 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00125",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-16T10:59:00Z",
+          "message": "No GPS fix for 10 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0157",
+      "serialNumber": "3446993",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-09-24T12:00:00Z",
+      "asset": {
+        "name": "EXC-644 Takeuchi Excavator",
+        "brand": "Takeuchi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00126",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-09-07T07:00:00Z",
+          "message": "Device has not reported for 35 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0158",
+      "serialNumber": "3504044",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-30T22:33:00Z",
+      "asset": {
+        "name": "EXC-296 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0159",
+      "serialNumber": "3569058",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-15T20:21:00Z",
+      "asset": {
+        "name": "EXC-349 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00127",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-04T01:21:00Z",
+          "message": "No CAN frames received for 53 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00128",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-05T04:21:00Z",
+          "message": "Firmware 64.8 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0160",
+      "serialNumber": "3504410",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-08T12:00:00Z",
+      "asset": {
+        "name": "COM-143 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00129",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-14T15:35:00Z",
+          "message": "Backup battery at 5%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00130",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-22T10:00:00Z",
+          "message": "Device has not reported for 40 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0161",
+      "serialNumber": "3580698",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-12T00:45:00Z",
+      "asset": {
+        "name": "EXC-954 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0162",
+      "serialNumber": "3560921",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T11:34:00Z",
+      "asset": {
+        "name": "GEN-154 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0163",
+      "serialNumber": "3477431",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-29T14:01:00Z",
+      "asset": {
+        "name": "WHE-902 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00131",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-27T18:01:00Z",
+          "message": "Backup battery at 16%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0164",
+      "serialNumber": "3427931",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T11:57:00Z",
+      "asset": {
+        "name": "COM-257 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0165",
+      "serialNumber": "3517661",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T10:50:00Z",
+      "asset": {
+        "name": "EXC-879 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0166",
+      "serialNumber": "3436396",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-02T08:00:00Z",
+      "asset": {
+        "name": "WHE-462 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00132",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-16T20:00:00Z",
+          "message": "Backup battery at 6%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00133",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-17T17:00:00Z",
+          "message": "No CAN frames received for 75 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0167",
+      "serialNumber": "3420164",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-29T21:40:00Z",
+      "asset": {
+        "name": "SCI-164 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0168",
+      "serialNumber": "3503728",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T11:09:00Z",
+      "asset": {
+        "name": "SCI-731 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0169",
+      "serialNumber": "3476401",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-31T14:25:00Z",
+      "asset": {
+        "name": "SCI-442 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00134",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "resolved",
+          "detectedAt": "2026-10-23T02:25:00Z",
+          "message": "Firmware 65.10 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0170",
+      "serialNumber": "3466238",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T10:48:00Z",
+      "asset": {
+        "name": "GEN-485 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00135",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-23T01:48:00Z",
+          "message": "CAN signal 'battery_voltage' reported 2.1 V, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00136",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-18T21:48:00Z",
+          "message": "No GPS fix for 54 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0171",
+      "serialNumber": "3540746",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": null,
+      "asset": {
+        "name": "GEN-559 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_01201",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-18T23:00:00Z",
+          "message": "Device has not reported for 14 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0172",
+      "serialNumber": "3533870",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-03T20:49:00Z",
+      "asset": {
+        "name": "WHE-270 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00138",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-01T17:49:00Z",
+          "message": "Backup battery at 4%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0173",
+      "serialNumber": "3430168",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-09-30T12:00:00Z",
+      "asset": {
+        "name": "GEN-574 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00139",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-22T01:41:00Z",
+          "message": "Backup battery at 8%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00140",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-22T01:41:00Z",
+          "message": "No CAN frames received for 28 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00141",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-29T13:00:00Z",
+          "message": "Device has not reported for 7 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0174",
+      "serialNumber": "3503699",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-14T10:29:00Z",
+      "asset": {
+        "name": "EXC-628 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00142",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-30T18:29:00Z",
+          "message": "Backup battery at 9%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0175",
+      "serialNumber": "3502903",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-16T19:59:00Z",
+      "asset": {
+        "name": "EXC-104 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00143",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-09T20:59:00Z",
+          "message": "No CAN frames received for 70 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00144",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-04T01:59:00Z",
+          "message": "No GPS fix for 35 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0176",
+      "serialNumber": "3497859",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-09-17T16:34:00Z",
+      "asset": {
+        "name": "WHE-732 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00145",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-09-11T03:34:00Z",
+          "message": "Firmware 65.10 is behind the recommended 65.12.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0177",
+      "serialNumber": "3482465",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T11:24:00Z",
+      "asset": {
+        "name": "GEN-710 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00146",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-26T07:24:00Z",
+          "message": "No GPS fix for 73 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0178",
+      "serialNumber": "3475673",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-31T14:22:00Z",
+      "asset": {
+        "name": "COM-109 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00147",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-28T00:22:00Z",
+          "message": "No GPS fix for 55 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00148",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-25T17:22:00Z",
+          "message": "Backup battery at 5%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0179",
+      "serialNumber": "3542372",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T09:49:00Z",
+      "asset": {
+        "name": "TEL-662 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0180",
+      "serialNumber": "3565877",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-09-30T12:00:00Z",
+      "asset": {
+        "name": "COM-659 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00149",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-06T10:09:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00150",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-09-12T03:00:00Z",
+          "message": "Device has not reported for 16 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0181",
+      "serialNumber": "3534850",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T00:54:00Z",
+      "asset": {
+        "name": "BOO-933 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00151",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-25T19:54:00Z",
+          "message": "No GPS fix for 23 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0182",
+      "serialNumber": "3586487",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T09:12:00Z",
+      "asset": {
+        "name": "GEN-383 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0183",
+      "serialNumber": "3496749",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-30T20:19:00Z",
+      "asset": {
+        "name": "SCI-691 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00152",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-10-16T00:19:00Z",
+          "message": "No CAN frames received for 53 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0184",
+      "serialNumber": "3490109",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:02:00Z",
+      "asset": {
+        "name": "BOO-848 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00153",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-25T12:02:00Z",
+          "message": "Backup battery at 12%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00154",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-20T08:02:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0185",
+      "serialNumber": "3512145",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T11:26:00Z",
+      "asset": {
+        "name": "GEN-116 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0186",
+      "serialNumber": "3497476",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-31T20:16:00Z",
+      "asset": {
+        "name": "TEL-995 Merlo Telehandler",
+        "brand": "Merlo",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0187",
+      "serialNumber": "3424951",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-09T23:10:00Z",
+      "asset": {
+        "name": "GEN-843 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0188",
+      "serialNumber": "3423417",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T11:02:00Z",
+      "asset": {
+        "name": "EXC-707 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00155",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-30T22:02:00Z",
+          "message": "No CAN frames received for 90 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0189",
+      "serialNumber": "3515369",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T11:24:00Z",
+      "asset": {
+        "name": "GEN-406 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00156",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-19T10:24:00Z",
+          "message": "Firmware 25.4 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0190",
+      "serialNumber": "3426336",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T09:04:00Z",
+      "asset": {
+        "name": "SCI-730 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0191",
+      "serialNumber": "3568983",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T10:10:00Z",
+      "asset": {
+        "name": "TEL-459 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0192",
+      "serialNumber": "3572597",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-09-24T01:10:00Z",
+      "asset": {
+        "name": "EXC-838 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0193",
+      "serialNumber": "3548997",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T10:19:00Z",
+      "asset": {
+        "name": "SCI-293 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00157",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-18T19:19:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00158",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-29T14:19:00Z",
+          "message": "Backup battery at 14%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0194",
+      "serialNumber": "3468730",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-28T17:47:00Z",
+      "asset": {
+        "name": "BOO-881 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0195",
+      "serialNumber": "3420715",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-29T12:36:00Z",
+      "asset": {
+        "name": "TEL-393 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00159",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-23T13:36:00Z",
+          "message": "Backup battery at 8%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0196",
+      "serialNumber": "3559601",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-15T09:13:00Z",
+      "asset": {
+        "name": "WHE-700 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00160",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-12T21:13:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0197",
+      "serialNumber": "3551165",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-27T12:00:00Z",
+      "asset": {
+        "name": "EXC-824 Hitachi Excavator",
+        "brand": "Hitachi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00161",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-16T15:28:00Z",
+          "message": "No GPS fix for 49 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00162",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-21T21:00:00Z",
+          "message": "Device has not reported for 20 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0198",
+      "serialNumber": "3441237",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-09-20T09:21:00Z",
+      "asset": {
+        "name": "GEN-468 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0199",
+      "serialNumber": "3523670",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T09:49:00Z",
+      "asset": {
+        "name": "SCI-333 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0200",
+      "serialNumber": "3588819",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-29T23:45:00Z",
+      "asset": {
+        "name": "SCI-666 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0201",
+      "serialNumber": "3479668",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T09:07:00Z",
+      "asset": {
+        "name": "SCI-614 Skyjack Scissor lift",
+        "brand": "Skyjack",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00163",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-25T09:07:00Z",
+          "message": "No CAN frames received for 61 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00164",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-26T03:07:00Z",
+          "message": "Backup battery at 10%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0202",
+      "serialNumber": "3536251",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-25T12:00:00Z",
+      "asset": {
+        "name": "GEN-605 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00165",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-14T08:09:00Z",
+          "message": "No CAN frames received for 44 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00166",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-23T12:09:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        },
+        {
+          "id": "iss_00167",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-10-24T13:00:00Z",
+          "message": "Device has not reported for 20 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        },
+        {
+          "id": "iss_01209",
+          "type": "modbus_timeout",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-11-01T07:00:00Z",
+          "message": "MODBUS slave 3 did not answer within 2000 ms.",
+          "suggestedAction": "Check the MODBUS profile and RS-485 wiring."
+        }
+      ]
+    },
+    {
+      "id": "dev_0203",
+      "serialNumber": "3419578",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-23T10:11:00Z",
+      "asset": {
+        "name": "BOO-694 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00168",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-18T08:11:00Z",
+          "message": "No CAN frames received for 9 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00169",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-13T18:11:00Z",
+          "message": "No GPS fix for 52 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0204",
+      "serialNumber": "3431434",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-29T19:38:00Z",
+      "asset": {
+        "name": "TEL-208 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00170",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-19T21:38:00Z",
+          "message": "No GPS fix for 28 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0205",
+      "serialNumber": "3493255",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-25T08:23:00Z",
+      "asset": {
+        "name": "EXC-955 JCB Excavator",
+        "brand": "JCB",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0206",
+      "serialNumber": "3431838",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T04:46:00Z",
+      "asset": {
+        "name": "BOO-939 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00171",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-15T00:46:00Z",
+          "message": "No GPS fix for 14 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0207",
+      "serialNumber": "3579100",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-25T12:00:00Z",
+      "asset": {
+        "name": "EXC-943 Volvo Excavator",
+        "brand": "Volvo",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00172",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-08T23:24:00Z",
+          "message": "No CAN frames received for 4 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00173",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-27T08:24:00Z",
+          "message": "No GPS fix for 13 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00174",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-14T21:00:00Z",
+          "message": "Device has not reported for 30 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0208",
+      "serialNumber": "3562313",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-11-01T10:48:00Z",
+      "asset": {
+        "name": "BOO-381 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0209",
+      "serialNumber": "3542516",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T00:41:00Z",
+      "asset": {
+        "name": "WHE-663 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00175",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-18T13:41:00Z",
+          "message": "Backup battery at 11%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0210",
+      "serialNumber": "3473644",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-09-17T23:07:00Z",
+      "asset": {
+        "name": "COM-657 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00176",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-05T05:07:00Z",
+          "message": "Backup battery at 14%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0211",
+      "serialNumber": "3539903",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-18T05:17:00Z",
+      "asset": {
+        "name": "EXC-338 Takeuchi Excavator",
+        "brand": "Takeuchi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0212",
+      "serialNumber": "3593489",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-18T17:38:00Z",
+      "asset": {
+        "name": "COM-959 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0213",
+      "serialNumber": "3560991",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-11-01T09:35:00Z",
+      "asset": {
+        "name": "GEN-681 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00177",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-30T10:35:00Z",
+          "message": "Backup battery at 5%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        },
+        {
+          "id": "iss_00178",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-11-01T08:35:00Z",
+          "message": "No GPS fix for 30 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0214",
+      "serialNumber": "3567579",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-02T19:16:00Z",
+      "asset": {
+        "name": "TEL-160 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00179",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-20T06:16:00Z",
+          "message": "No CAN frames received for 11 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        },
+        {
+          "id": "iss_00180",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-09-17T04:16:00Z",
+          "message": "No GPS fix for 43 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0215",
+      "serialNumber": "3584027",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-19T08:10:00Z",
+      "asset": {
+        "name": "BOO-810 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00181",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-15T13:10:00Z",
+          "message": "CAN signal 'hydraulic_oil_temp' reported 131 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0216",
+      "serialNumber": "3530071",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-09-30T09:21:00Z",
+      "asset": {
+        "name": "WHE-716 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0217",
+      "serialNumber": "3488014",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-22T02:32:00Z",
+      "asset": {
+        "name": "TEL-427 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0218",
+      "serialNumber": "3499277",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T11:42:00Z",
+      "asset": {
+        "name": "BOO-809 Genie Boom lift",
+        "brand": "Genie",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00182",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-13T14:42:00Z",
+          "message": "No CAN frames received for 58 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0219",
+      "serialNumber": "3408758",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-31T02:13:00Z",
+      "asset": {
+        "name": "SCI-907 JLG Scissor lift",
+        "brand": "JLG",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0220",
+      "serialNumber": "3419661",
+      "model": "TU600",
+      "firmwareVersion": "65.10",
+      "lastSeenAt": "2026-10-31T09:47:00Z",
+      "asset": {
+        "name": "SCI-175 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0221",
+      "serialNumber": "3426544",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-31T10:29:00Z",
+      "asset": {
+        "name": "WHE-541 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0222",
+      "serialNumber": "3425143",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-30T20:47:00Z",
+      "asset": {
+        "name": "SCI-839 Genie Scissor lift",
+        "brand": "Genie",
+        "machineType": "Scissor lift"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0223",
+      "serialNumber": "3573544",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-10-30T07:45:00Z",
+      "asset": {
+        "name": "EXC-257 Takeuchi Excavator",
+        "brand": "Takeuchi",
+        "machineType": "Excavator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0224",
+      "serialNumber": "3469021",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-28T12:00:00Z",
+      "asset": {
+        "name": "GEN-311 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00183",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-14T19:00:00Z",
+          "message": "Device has not reported for 19 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        },
+        {
+          "id": "iss_00184",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-09-24T12:00:00Z",
+          "message": "Backup battery at 15%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0225",
+      "serialNumber": "3501477",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-09-25T06:22:00Z",
+      "asset": {
+        "name": "BOO-677 JLG Boom lift",
+        "brand": "JLG",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00185",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-09-13T10:22:00Z",
+          "message": "No CAN frames received for 71 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0226",
+      "serialNumber": "3517713",
+      "model": "GW200",
+      "firmwareVersion": "3.2",
+      "lastSeenAt": "2026-11-01T10:59:00Z",
+      "asset": {
+        "name": "COM-686 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00186",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "resolved",
+          "detectedAt": "2026-10-29T20:59:00Z",
+          "message": "Firmware 3.2 is behind the recommended 3.4.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0227",
+      "serialNumber": "3564423",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-31T22:19:00Z",
+      "asset": {
+        "name": "TEL-143 Manitou Telehandler",
+        "brand": "Manitou",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Kolding Ring Road",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0228",
+      "serialNumber": "3426474",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-10-30T02:45:00Z",
+      "asset": {
+        "name": "TEL-189 Merlo Telehandler",
+        "brand": "Merlo",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Aarhus Harbour Ext.",
+        "country": "DK"
+      },
+      "issues": [
+        {
+          "id": "iss_00187",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-27T16:45:00Z",
+          "message": "No GPS fix for 91 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        },
+        {
+          "id": "iss_00188",
+          "type": "low_backup_battery",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-10T08:45:00Z",
+          "message": "Backup battery at 7%. Device will stop reporting when external power is off.",
+          "suggestedAction": "Replace the backup battery at the next service."
+        }
+      ]
+    },
+    {
+      "id": "dev_0229",
+      "serialNumber": "3486899",
+      "model": "GW200",
+      "firmwareVersion": "3.4",
+      "lastSeenAt": "2026-10-03T11:12:00Z",
+      "asset": {
+        "name": "COM-370 Thwaites Compact dumper",
+        "brand": "Thwaites",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Rotterdam Maasvlakte",
+        "country": "NL"
+      },
+      "issues": [
+        {
+          "id": "iss_00189",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "open",
+          "detectedAt": "2026-10-02T15:12:00Z",
+          "message": "CAN signal 'engine_rpm' reported 9100 rpm, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0230",
+      "serialNumber": "3528875",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-30T10:53:00Z",
+      "asset": {
+        "name": "GEN-481 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0231",
+      "serialNumber": "3423406",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-17T05:44:00Z",
+      "asset": {
+        "name": "COM-861 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Hamburg Elbbrücken",
+        "country": "DE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0232",
+      "serialNumber": "3537438",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-11-01T09:47:00Z",
+      "asset": {
+        "name": "TEL-877 JCB Telehandler",
+        "brand": "JCB",
+        "machineType": "Telehandler"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00190",
+          "type": "can_signal_out_of_range",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-29T11:47:00Z",
+          "message": "CAN signal 'engine_coolant_temp' reported 142 °C, outside the expected range in the CAN profile.",
+          "suggestedAction": "Confirm the CAN profile matches this machine model and year."
+        }
+      ]
+    },
+    {
+      "id": "dev_0233",
+      "serialNumber": "3494470",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-30T22:57:00Z",
+      "asset": {
+        "name": "WHE-957 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0234",
+      "serialNumber": "3528132",
+      "model": "TU700",
+      "firmwareVersion": "25.4",
+      "lastSeenAt": "2026-11-01T10:18:00Z",
+      "asset": {
+        "name": "GEN-617 Atlas Copco Generator",
+        "brand": "Atlas Copco",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0235",
+      "serialNumber": "3550014",
+      "model": "TU700",
+      "firmwareVersion": "25.2",
+      "lastSeenAt": "2026-10-30T10:00:00Z",
+      "asset": {
+        "name": "WHE-664 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Oslo Fjord Line",
+        "country": "NO"
+      },
+      "issues": [
+        {
+          "id": "iss_00191",
+          "type": "firmware_outdated",
+          "severity": "info",
+          "status": "open",
+          "detectedAt": "2026-10-29T08:00:00Z",
+          "message": "Firmware 25.2 is behind the recommended 26.1.",
+          "suggestedAction": "Schedule a firmware update outside working hours."
+        }
+      ]
+    },
+    {
+      "id": "dev_0236",
+      "serialNumber": "3480074",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-11-01T09:13:00Z",
+      "asset": {
+        "name": "COM-375 Wacker Neuson Compact dumper",
+        "brand": "Wacker Neuson",
+        "machineType": "Compact dumper"
+      },
+      "site": {
+        "name": "Malmö Depot",
+        "country": "SE"
+      },
+      "issues": [
+        {
+          "id": "iss_00192",
+          "type": "can_bus_silent",
+          "severity": "critical",
+          "status": "open",
+          "detectedAt": "2026-10-27T14:13:00Z",
+          "message": "No CAN frames received for 18 hours while ignition is on.",
+          "suggestedAction": "Check CAN wiring at the machine connector, then run a CAN scan in Verify."
+        }
+      ]
+    },
+    {
+      "id": "dev_0237",
+      "serialNumber": "3498102",
+      "model": "TU600",
+      "firmwareVersion": "64.8",
+      "lastSeenAt": "2026-10-31T03:13:00Z",
+      "asset": {
+        "name": "GEN-570 Pramac Generator",
+        "brand": "Pramac",
+        "machineType": "Generator"
+      },
+      "site": {
+        "name": "München Süd Yard",
+        "country": "DE"
+      },
+      "issues": [
+        {
+          "id": "iss_00193",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "resolved",
+          "detectedAt": "2026-10-20T05:13:00Z",
+          "message": "No GPS fix for 76 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    },
+    {
+      "id": "dev_0238",
+      "serialNumber": "3557295",
+      "model": "TU700",
+      "firmwareVersion": "26.1",
+      "lastSeenAt": "2026-10-16T12:00:00Z",
+      "asset": {
+        "name": "WHE-165 Liebherr Wheel loader",
+        "brand": "Liebherr",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Leeds Northern Bypass",
+        "country": "GB"
+      },
+      "issues": [
+        {
+          "id": "iss_00194",
+          "type": "not_reporting",
+          "severity": "critical",
+          "status": "resolved",
+          "detectedAt": "2026-09-29T07:00:00Z",
+          "message": "Device has not reported for 18 days.",
+          "suggestedAction": "Check if the machine is parked without power. If not, schedule a site visit."
+        }
+      ]
+    },
+    {
+      "id": "dev_0239",
+      "serialNumber": "3409258",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T16:39:00Z",
+      "asset": {
+        "name": "BOO-771 Haulotte Boom lift",
+        "brand": "Haulotte",
+        "machineType": "Boom lift"
+      },
+      "site": {
+        "name": "Nordhavn Tunnel",
+        "country": "DK"
+      },
+      "issues": []
+    },
+    {
+      "id": "dev_0240",
+      "serialNumber": "3590103",
+      "model": "TU600",
+      "firmwareVersion": "65.12",
+      "lastSeenAt": "2026-10-30T08:04:00Z",
+      "asset": {
+        "name": "WHE-753 Volvo Wheel loader",
+        "brand": "Volvo",
+        "machineType": "Wheel loader"
+      },
+      "site": {
+        "name": "Lyon Part-Dieu",
+        "country": "FR"
+      },
+      "issues": [
+        {
+          "id": "iss_00195",
+          "type": "no_gps_fix",
+          "severity": "warning",
+          "status": "acknowledged",
+          "detectedAt": "2026-10-27T14:04:00Z",
+          "message": "No GPS fix for 39 hours. Position may be outdated.",
+          "suggestedAction": "Check antenna placement. Machines parked indoors often lose GPS."
+        }
+      ]
+    }
+  ]
+}
