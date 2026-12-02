@@ -144,7 +144,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 | **Create** `src/app/AppProviders.tsx` | ErrorBoundary → QueryClientProvider → ThemeProvider + CssBaseline |
 | **Create** `src/app/App.tsx` | Page composition. Owns `filters` and `selectedDeviceId`, reads `useDevices()` |
 | **Create** `src/app/useNow.ts` | Re-renders every 30 s for relative times |
-| **Create** `src/app/App.smoke.test.tsx`, `App.fetch.test.tsx`, `App.list.test.tsx`, `App.filters.test.tsx`, `App.refresh.test.tsx`, `App.detail.test.tsx` | RTL tests, one file per task |
+| **Create** `src/app/App.fetch.test.tsx`, `App.list.test.tsx`, `App.filters.test.tsx`, `App.refresh.test.tsx`, `App.detail.test.tsx` | RTL tests, one file per task |
 | **Create** `src/app/queryClient.test.tsx` | The D2 silent-retry test |
 | **Create** `src/devices/useDevices.ts` | `useQuery` wrapper |
 | **Create** `src/domain/healthTypes.ts` | Normalized types |
@@ -211,7 +211,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 - Create: the template files listed in File Structure, `src/app/{queryClient.ts,theme.ts,ErrorBoundary.tsx,AppProviders.tsx,App.tsx}`, `src/test/{setup.ts,fixtures.ts,renderApp.tsx}`, `NOTES.md`
 - Modify: `.gitignore` (merge), `README.md` (replace with the skeleton), `src/main.tsx`, `tsconfig.app.json`, `vite.config.ts`, `package.json` scripts
 - Move: `mockApi.ts`, `types.ts`, `devices.json` → `src/api/` (Flagged #1)
-- Test: `src/app/ErrorBoundary.test.tsx`, `src/app/App.smoke.test.tsx`
+- Test: `src/app/ErrorBoundary.test.tsx` (no separate render-only smoke test; the integration tests in later tasks cover the main workflow)
 
 **Interfaces**
 - Consumes: `src/api/mockApi.ts` and `src/api/types.ts` (unchanged).
@@ -245,10 +245,9 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 - [ ] **Step 1: Write the failing tests.**
   - `ErrorBoundary > shows a fallback with a Reload button when a child throws`. Setup: `vi.spyOn(console, 'error').mockImplementation(() => {})`, then render `<ErrorBoundary><Thrower /></ErrorBoundary>`, where `Thrower` throws `new Error('boom')`. Assert `getByRole('heading', { name: 'Something went wrong' })` and `getByRole('button', { name: 'Reload' })`.
   - `ErrorBoundary > renders its children when nothing throws`. Assert `getByText('child content')`, and `queryByText('Something went wrong')` is `null`.
-  - `App smoke > renders the Device Health heading inside the providers`. `renderApp()` → `getByRole('heading', { level: 1, name: 'Device Health' })`.
-- [ ] **Step 2: Run** `npm test -- src/app`. Expected: FAIL. Vite can't resolve `./ErrorBoundary`, `./App` or `../test/renderApp`, which shows the boundary and the providers don't exist yet.
+- [ ] **Step 2: Run** `npm test -- src/app`. Expected: FAIL. Vite can't resolve `./ErrorBoundary`, which shows the boundary doesn't exist yet.
 - [ ] **Step 3: Implement** `ErrorBoundary` as a class component (`getDerivedStateFromError`), then `createQueryClient`, `theme`, `AppProviders` (ErrorBoundary outermost), `App`, the test helpers and `src/main.tsx` (`createRoot(...).render(<StrictMode><AppProviders client={createQueryClient()}><App /></AppProviders></StrictMode>)`). Follow the React docs' error-boundary pattern. No library.
-- [ ] **Step 4: Run** `npm test -- src/app`, then `npm run lint`, `npm run typecheck` and `npm run build`. Expected: 3 tests pass, and all three commands exit 0. Then run the **API hash check** (Git Bash, from the repo root).
+- [ ] **Step 4: Run** `npm test -- src/app`, then `npm run lint`, `npm run typecheck` and `npm run build`. Expected: 2 tests pass, and all three commands exit 0. Then run the **API hash check** (Git Bash, from the repo root).
 
   The baseline is the starter-kit commit `df294edcb28bd95eb1d45c6a6007fb6cd5b0b284` (`chore: add Device Health starter kit`). It is the only commit that touches these three files, and on 2026-12-02 its blobs matched both `666510f` and the working-tree files. The check compares against that fixed commit, not `HEAD`, so it keeps working after the move is committed and the root paths are gone.
   ```bash
