@@ -33,3 +33,10 @@
 - Two separate empty states: "No machines currently have open issues" (nothing to clear) vs. "No machines match your filters", which names the active filters and offers "Clear filters".
 - The severity filter is a native `<select>` (MUI `TextField select` with `native: true`) for built-in keyboard and screen-reader support.
 - "Clear filters" moves keyboard focus to the search field. Otherwise the focused button disappears with the no-matches state and focus falls back to the page body.
+
+## Task 6: last seen and refresh
+- "Last seen" is relative ("5 minutes ago"), rounded down to whole minutes, hours or days with `Intl.RelativeTimeFormat` (no date library). Under a minute ago reads "Just now".
+- Clock skew: a timestamp up to 10 minutes in the future is treated as "Just now". Further ahead, the exact date and time show with "Timestamp is in the future". Valid times are never clamped. A missing or unparseable time reads "Last seen unavailable".
+- Relative times re-render every 30 s from a `useNow` clock, without refetching.
+- Refresh state comes only from query state: "Updating…" and a disabled Refresh button while fetching, "Updated X ago" otherwise.
+- Surprise: in TanStack Query v5 a failed refetch sets status to `error` but keeps the data, so the list renders whenever data exists (not on `isSuccess`). A failed refresh shows a warning banner and keeps rows, filters and "Updated X ago" for the last good data. The full-page load error only appears when there is no data, so the two can't show together.

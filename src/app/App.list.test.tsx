@@ -25,6 +25,7 @@ describe('App list', () => {
       'Model',
       'Most severe open issue',
       'Open issues',
+      'Last seen',
     ])
 
     within(row).getByText('3542853')

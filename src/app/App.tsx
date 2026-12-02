@@ -1,3 +1,4 @@
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
@@ -7,29 +8,34 @@ import { DeviceTable } from '../components/DeviceTable'
 import { NoMatchesState, NoOpenIssuesState } from '../components/EmptyStates'
 import { LoadErrorState, LoadingState } from '../components/FetchStates'
 import { FilterBar } from '../components/FilterBar'
+import { RefreshStatus } from '../components/RefreshStatus'
 import { useDevices } from '../devices/useDevices'
 import { EMPTY_FILTERS, matchesFilters, type Filters } from '../domain/filters'
 import { buildDeviceRows, type DeviceRow } from '../domain/triage'
+import { useNow } from './useNow'
 
 function DeviceResults({
   rows,
   visibleRows,
   filters,
   onClearFilters,
+  now,
 }: {
   rows: DeviceRow[]
   visibleRows: DeviceRow[]
   filters: Filters
   onClearFilters: () => void
+  now: number
 }) {
   // Exactly one of the three renders: an empty fleet wins over "no matches" (D7).
   if (rows.length === 0) return <NoOpenIssuesState />
   if (visibleRows.length === 0) return <NoMatchesState filters={filters} onClear={onClearFilters} />
-  return <DeviceTable rows={visibleRows} />
+  return <DeviceTable rows={visibleRows} now={now} />
 }
 
 export function App() {
   const devicesQuery = useDevices()
+  const now = useNow()
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
   const searchInputRef = useRef<HTMLInputElement>(null)
 
@@ -42,8 +48,10 @@ export function App() {
   // so "Retry after a failed first load" shows up as pending with an earlier error.
   const showLoadError =
     devicesQuery.isLoadingError || (devicesQuery.isPending && devicesQuery.errorUpdateCount > 0)
+  // A failed refresh keeps the last data (status 'error', data kept), so render from data, not isSuccess.
+  const data = devicesQuery.data
   // Filter the ranked list, so matching rows keep their ranked order.
-  const rows = devicesQuery.isSuccess ? buildDeviceRows(devicesQuery.data) : []
+  const rows = data ? buildDeviceRows(data) : []
   const visibleRows = rows.filter((row) => matchesFilters(row, filters))
 
   return (
@@ -59,14 +67,24 @@ export function App() {
             isRetrying={devicesQuery.isFetching}
           />
         )}
-        {devicesQuery.isSuccess && (
+        {data && (
           <Stack spacing={2}>
+            <RefreshStatus
+              isFetching={devicesQuery.isFetching}
+              dataUpdatedAt={devicesQuery.dataUpdatedAt}
+              now={now}
+              onRefresh={() => void devicesQuery.refetch()}
+            />
+            {devicesQuery.isRefetchError && (
+              <Alert severity="warning">Couldn't refresh. Showing the last loaded data.</Alert>
+            )}
             <FilterBar filters={filters} onChange={setFilters} searchInputRef={searchInputRef} />
             <DeviceResults
               rows={rows}
               visibleRows={visibleRows}
               filters={filters}
               onClearFilters={clearFilters}
+              now={now}
             />
           </Stack>
         )}
