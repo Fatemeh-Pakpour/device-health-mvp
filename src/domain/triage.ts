@@ -14,8 +14,8 @@ export const SEVERITY_RANK: Record<NormalizedSeverity, number> = {
 }
 
 /** An unparseable date sorts as newest, so it never wins "oldest" and the order stays total. */
-function detectedTime(issue: HealthIssue): number {
-  const time = Date.parse(issue.detectedAt)
+function timeOrLatest(iso: string): number {
+  const time = Date.parse(iso)
   return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time
 }
 
@@ -27,7 +27,7 @@ function compareAscending<T extends number | string>(a: T, b: T): number {
 export function compareIssuesByPriority(a: HealthIssue, b: HealthIssue): number {
   return (
     SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
-    compareAscending(detectedTime(a), detectedTime(b)) ||
+    compareAscending(timeOrLatest(a.detectedAt), timeOrLatest(b.detectedAt)) ||
     compareAscending(a.id, b.id)
   )
 }
@@ -65,7 +65,27 @@ export function toDeviceRow(device: HealthDevice): DeviceRow {
   }
 }
 
-/** Devices with at least one open issue, in input order (Task 4 adds ranking). */
+function worstRank(row: DeviceRow): number {
+  return row.worstSeverity === null ? Number.POSITIVE_INFINITY : SEVERITY_RANK[row.worstSeverity]
+}
+
+/**
+ * Default ranking (D4): worst open severity, then more issues at that severity,
+ * then the oldest issue at that severity, then device id. Rows with no open issue go last.
+ */
+export function compareRows(a: DeviceRow, b: DeviceRow): number {
+  return (
+    compareAscending(worstRank(a), worstRank(b)) ||
+    b.countAtWorst - a.countAtWorst ||
+    compareAscending(timeOrLatest(a.oldestAtWorst ?? ''), timeOrLatest(b.oldestAtWorst ?? '')) ||
+    compareAscending(a.device.id, b.device.id)
+  )
+}
+
+/** Devices with at least one open issue, most important first. Sorts a new array, never the query data. */
 export function buildDeviceRows(devices: HealthDevice[]): DeviceRow[] {
-  return devices.map(toDeviceRow).filter((row) => row.openCount > 0)
+  return devices
+    .map(toDeviceRow)
+    .filter((row) => row.openCount > 0)
+    .sort(compareRows)
 }

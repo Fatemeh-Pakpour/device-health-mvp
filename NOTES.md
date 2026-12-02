@@ -19,3 +19,9 @@
 - Only devices with at least one `status === 'open'` issue are listed. Acknowledged and resolved issues don't count, and every open check goes through `isOpen()`.
 - The "Most severe open issue" column shows one representative issue: highest severity (Critical > Unknown > Warning > Info), then the oldest, then the lowest issue ID, so the choice never depends on API order.
 - Severity colours live in one `severityColors` map. Unknown is purple so it doesn't read as a real API severity. Every chip's text/background pair measures at least 6.5:1 contrast (WCAG AA needs 4.5:1).
+
+## Task 4: ranking (README section 3)
+- One fixed order, no sort control: worst open severity (Critical > Unknown > Warning > Info), then more open issues at that severity, then the oldest issue at that severity, then device ID so the order is identical on every load. Devices with no open issue go last (they aren't listed anyway).
+- Count and age are taken at the worst severity only: three warnings don't make a device outrank one with two criticals.
+- Rejected: a weighted score (arbitrary weights, hard to explain to Jonas), ranking by issue type (needs domain input we don't have), ranking by `lastSeenAt` (it would count `not_reporting` twice).
+- Sorting always runs on a new array, never on TanStack Query's cached data.

@@ -39,4 +39,22 @@ describe('App list', () => {
     const body = within(table).getAllByRole('rowgroup')[1]
     expect(within(body).getAllByRole('row')).toHaveLength(4)
   })
+
+  it('shows the most important device first by default', async () => {
+    fetchDevicesMock.mockResolvedValue(fleetFixture())
+    renderApp()
+
+    const table = await screen.findByRole('table', { name: 'Devices with open issues' })
+    const body = within(table).getAllByRole('rowgroup')[1]
+    const assetNames = within(body)
+      .getAllByRole('row')
+      .map((row) => within(row).getAllByRole('cell')[0].textContent)
+
+    expect(assetNames).toEqual([
+      'EXC-943 Volvo Excavator',
+      'Unnamed asset',
+      'GEN-328 Atlas Copco Generator',
+      'BOO-541 JLG Boom lift',
+    ])
+  })
 })
