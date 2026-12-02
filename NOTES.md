@@ -25,3 +25,11 @@
 - Count and age are taken at the worst severity only: three warnings don't make a device outrank one with two criticals.
 - Rejected: a weighted score (arbitrary weights, hard to explain to Jonas), ranking by issue type (needs domain input we don't have), ranking by `lastSeenAt` (it would count `not_reporting` twice).
 - Sorting always runs on a new array, never on TanStack Query's cached data.
+
+## Task 5: search and severity filter
+- Search is case-insensitive and trimmed, and matches part of the asset name or the serial number. A device with no name is found by serial only: typing "unnamed" doesn't match the "Unnamed asset" label.
+- The severity filter is "Highest open severity": a device with an open critical and an open warning shows under Critical, not Warning. It reads the row's `worstSeverity` and doesn't recompute it.
+- Search and severity combine with AND, and filtering runs on the already ranked list, so the order never changes.
+- Two separate empty states: "No machines currently have open issues" (nothing to clear) vs. "No machines match your filters", which names the active filters and offers "Clear filters".
+- The severity filter is a native `<select>` (MUI `TextField select` with `native: true`) for built-in keyboard and screen-reader support.
+- "Clear filters" moves keyboard focus to the search field. Otherwise the focused button disappears with the no-matches state and focus falls back to the page body.
