@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude-generated visual design, kept locally for an optional polish step
+/design/
+/docs/design/

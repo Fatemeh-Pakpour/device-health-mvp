@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography'
 import { DeviceTable } from '../components/DeviceTable'
 import { LoadErrorState, LoadingState } from '../components/FetchStates'
 import { useDevices } from '../devices/useDevices'
+import { buildDeviceRows } from '../domain/triage'
 
 export function App() {
   const devicesQuery = useDevices()
@@ -25,7 +26,7 @@ export function App() {
             isRetrying={devicesQuery.isFetching}
           />
         )}
-        {devicesQuery.isSuccess && <DeviceTable devices={devicesQuery.data} />}
+        {devicesQuery.isSuccess && <DeviceTable rows={buildDeviceRows(devicesQuery.data)} />}
       </Box>
     </Container>
   )

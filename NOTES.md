@@ -14,3 +14,8 @@
 - Bad backend data is handled once in `normalizeDevices()`: a null or unknown severity becomes `unknown`, unknown issue types are kept as strings, a repeated issue ID within a device keeps only the first copy, and a null name or `lastSeenAt` stays `null` ("Unnamed asset" in the UI). Each case logs one `console.warn`.
 - Surprise: in TanStack Query v5, refetching a query that has no data resets it to `pending` (the error is cleared). So "Retrying…" after a failed first load is detected as `isPending && errorUpdateCount > 0`, still from query state, not local state.
 - `retry: 1` lives in `createQueryClient()`: one failure is retried silently, and the error shows only after two failed calls.
+
+## Task 3: open-issue list
+- Only devices with at least one `status === 'open'` issue are listed. Acknowledged and resolved issues don't count, and every open check goes through `isOpen()`.
+- The "Most severe open issue" column shows one representative issue: highest severity (Critical > Unknown > Warning > Info), then the oldest, then the lowest issue ID, so the choice never depends on API order.
+- Severity colours live in one `severityColors` map. Unknown is purple so it doesn't read as a real API severity. Every chip's text/background pair measures at least 6.5:1 contrast (WCAG AA needs 4.5:1).
