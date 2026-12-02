@@ -13,3 +13,20 @@ docs/INTERVIEW_PREP.md
 # Local AI tooling (third-party skills), not part of the deliverable
 .claude/skills/
 skills-lock.json
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dist-ssr
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,17 +1,19 @@
-# Device Health case: starter kit
+# Device Health
 
-Copy these three files into your project (for example `src/api/`):
+## How to run it
 
-| File | What it is |
-|---|---|
-| `devices.json` | 240 fictional devices with their health issues |
-| `types.ts` | The API contract, as described by the backend team |
-| `mockApi.ts` | A fake API client: `fetchDevices()` and `acknowledgeIssue()` |
+## What I built
 
-`mockApi.ts` imports the JSON directly, so your setup needs JSON imports enabled
-(`"resolveJsonModule": true` in `tsconfig.json`; Vite supports this out of the box).
+## Decisions I made and why (structure, state, default ordering, libraries, anything you weighed up)
 
-Please do not call the JSON file directly from your components. Go through `mockApi.ts`
-as if it were the real backend.
+## What I cut, and why
 
-All data is fictional. No real customers, machines or devices.
+## Things in the data that surprised me
+
+## Testing: what I tested and why
+
+## How I used AI (tools, what for, what you changed or threw away)
+
+## If I had 2 more days / 2 more weeks
+
+## Time spent

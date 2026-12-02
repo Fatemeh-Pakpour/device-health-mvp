@@ -68,9 +68,9 @@ These apply to every task. Each task's own requirements include this section.
 
 **Commit boundary (every task).** Stop. Summarise: files changed, tests added (by name), check results with pass counts, review findings (fixed, and Minor ones left for the developer). Propose the exact commit message. **Wait** until the developer says they have committed or tells you to continue. Never run `git add`, `git commit`, `git stash`, `git mv` or any command that stages or rewrites history.
 
-**Review checkpoint procedure** (on the tasks marked in the Phases table)
-1. Review the uncommitted changes: `git status` and `git diff`, including untracked files. In subagent-driven mode, dispatch a fresh reviewer with `superpowers:requesting-code-review`, giving it this task, the spec sections the task cites and the Review Focus entries for the task.
-2. Fix **Critical** and **Important** findings in the same task. For a behaviour regression, first add a test that reproduces it and watch it fail, then fix it. For copy, documentation or type findings, use the direct check (re-read the copy against this plan, or run `npm run typecheck`).
+**Review checkpoint procedure** (every task, Step 5, after the checks pass and before the commit stop)
+1. Run the `code-review` skill at `low` on the uncommitted changes (`/code-review low`). Tell it to include the untracked files that `git status` lists, because new files aren't in `git diff`. If the task's Step 5 lists a Focus, check those items as well. In subagent-driven mode, the reviewer also gets this task, the spec sections it cites and its Review Focus entries.
+2. Fix **Critical** and **Important** findings in the same task, test-first. For a behaviour regression, first add a test that reproduces it and watch it fail, then fix it. For copy, documentation or type findings, use the direct check (re-read the copy against this plan, or run `npm run typecheck`).
 3. List **Minor** findings in the commit-boundary summary for the developer to decide on.
 
 **Flagged for review** (decisions this plan makes or needs; none of them blocks the other tasks)
@@ -81,16 +81,18 @@ These apply to every task. Each task's own requirements include this section.
 5. **`retry: 1` placement.** It lives in `createQueryClient()` defaults rather than in `useDevices`, because hook-level options override client defaults and D10 requires retries off in tests. The behaviour is unchanged. D2's "the hook holds the query options" is then only partly true (key, `queryFn` and `staleTime` stay in the hook).
 6. **No optional task.** The design names no optional task (Acknowledge is out of scope by D1). The old three-item cut list is kept as a contingency that needs your approval at the time (see Way of working).
 7. **Copy and edge rules the spec leaves open**, decided here: all user-facing copy in the task Behaviour tables; a past time under 60 s shows "Just now"; Refresh is disabled while a request is in flight; search matches the real asset name only, so "unnamed" does not find "Unnamed asset" rows; when the selected row isn't in the list, closing the panel moves focus to the search field; `en-GB` locale with the browser's time zone.
-8. **Time.** TDD plus five review checkpoints is tight for 3–4 h. Watch `TIME_LOG.md`.
+8. **Time.** TDD plus a review checkpoint on every task is tight for 3–4 h. Watch `TIME_LOG.md`.
 9. **Untracked plan and spec.** `docs/superpowers/` is untracked. Commit it before Task 1 if you want it in the history (suggested message: `docs: add design and implementation plan`).
 
 ---
 
 ## Phases
 
+Every task runs the review checkpoint (`code-review` at `low`) before its commit stop. The last column names the tasks that also get an extra Focus list.
+
 | Phase | Tasks | Outcome | Review checkpoint |
 |---|---|---|---|
-| 1. Foundation | Task 1 | Vite app runs. Lint, typecheck and tests run. API files moved unchanged. `ErrorBoundary`, providers and shared test helpers exist | Direct checks only (API hash check, typecheck). No code review |
+| 1. Foundation | Task 1 | Vite app runs. Lint, typecheck and tests run. API files moved unchanged. `ErrorBoundary`, providers and shared test helpers exist `code-review` at `low`, plus the direct checks (API hash check, typecheck) |
 | 2. Data on screen | Tasks 2–3 | Normalized fleet loads with loading, error and Retry states. Only devices with open issues are listed, with five of the six R2 columns | **Task 2** (request-state handling: first-load error vs. Retry, silent retry) |
 | 3. Triage | Tasks 4–5 | Default "most important first" order. Search + "Highest open severity" filter. Both empty states | **Task 4** (ranking answers Jonas's question), **Task 5** (filter semantics and empty states) |
 | 4. Freshness and detail | Tasks 6–7 | Last-seen column with fallbacks. Refresh, "Updating…", "Updated X ago", failed-refresh banner. Detail panel with all issues, its states and focus handling | **Task 6** (refetch error vs. load error), **Task 7** (selection, focus and refresh interactions) |
@@ -259,7 +261,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
     exit $rc )
   ```
   Expected: three lines ending in `unchanged`, and exit status 0. Any `CHANGED`, a missing `src/api` file or an unresolvable baseline prints a reason and exits 1. A `tsc -b` error inside `src/api/mockApi.ts` (for example about the `ApiError` parameter property) means a compiler option is wrong. Fix the tsconfig, never the API file.
-- [ ] **Step 5: Review checkpoint:** none (Phases table). The direct checks in Step 4 cover it.
+- [ ] **Step 5: Review checkpoint:** `code-review` at `low` on the uncommitted changes (procedure in Global Constraints). Fix Critical and Important findings test-first, and list the rest.
 - [ ] **Step 6: Stop for commit.** Proposed message: `chore: scaffold Vite, MUI, TanStack Query, Vitest and error boundary`
 
 ---
@@ -370,7 +372,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 - [ ] **Step 2: Run** `npm test -- src/domain/triage.test.ts src/domain/labels.test.ts src/app/App.list.test.tsx`. Expected: FAIL. `./triage` doesn't resolve, and the table still lists every device with two columns, so the open-issue rules aren't applied.
 - [ ] **Step 3: Implement** the Produces list. `toDeviceRow` filters with `isOpen`, sorts the open issues once with `compareIssuesByPriority`, and derives every field from that sorted array. App renders `DeviceTable rows={buildDeviceRows(data)}`. Use MUI core `Table`, and the `sx` + theme pattern from Task 1.
 - [ ] **Step 4: Run** the Step 2 command, then the before-commit checks. Expected: all tests pass, checks exit 0.
-- [ ] **Step 5: Review checkpoint:** none.
+- [ ] **Step 5: Review checkpoint:** `code-review` at `low` on the uncommitted changes (procedure in Global Constraints). Fix Critical and Important findings test-first, and list the rest.
 - [ ] **Step 6: Stop for commit.** Proposed message: `feat: list devices with open issues`
 
 ---
@@ -638,7 +640,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 - [ ] **Step 2: Direct check.** Run `grep -n '^## ' README.md`. Expected before the edit: the skeleton headings with empty sections.
 - [ ] **Step 3: Write** the README from `NOTES.md` and the spec, then delete `NOTES.md`.
 - [ ] **Step 4: Run** `grep -n '^## ' README.md`. Expected: exactly the nine headings, in order. Re-read the README against the content rules and fix any gap. Run the before-commit checks (unchanged code, expected green).
-- [ ] **Step 5: Review checkpoint:** none (the Final Task reviews the README as part of the branch).
+- [ ] **Step 5: Review checkpoint:** `code-review` at `low` on the uncommitted changes (procedure in Global Constraints). For README findings, use the direct check (re-read against the content rules). List the rest.
 - [ ] **Step 6: Stop for commit.** Proposed message: `docs: complete README`
 
 ---
