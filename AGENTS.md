@@ -22,7 +22,7 @@ Stack: Vite, React 19, strict TypeScript, TanStack Query v5, MUI 9 (+ Emotion), 
 Before handing work back, run lint, typecheck, tests, then the API hash check (plan, Task 1 Step 4). All must pass with no new warnings.
 
 ## Architecture (`src/`)
-- `api/`: the supplied starter files `mockApi.ts`, `types.ts`, `devices.json`. **Keep them byte-for-byte unchanged**, including `failureRate = 0.15`. Only `devices/useDevices.ts` imports `fetchDevices`, and no component imports `devices.json`.
+- `api/`: the supplied starter files `mockApi.ts`, `types.ts`, `devices.json`. **Keep them byte-for-byte unchanged**, including `failureRate = 0.15`. Only `devices/useDevices.ts` imports `fetchDevices`, through a dynamic `import()` so the ~180 kB mock data stays out of the main bundle. No component imports `devices.json`.
 - `domain/`: pure TypeScript, no React or MUI. Normalization (`normalize.ts`), triage and ranking (`triage.ts`), filters, labels and time formatting.
 - `devices/useDevices.ts`: the only TanStack Query hook (query key, `queryFn`, `staleTime`). It holds no loading, error or retry state of its own.
 - `app/`: composition. `App` (page state), providers, `createQueryClient()` (holds `retry: 1`), `ErrorBoundary`, `theme` (one `severityColors` map), `useNow`.
