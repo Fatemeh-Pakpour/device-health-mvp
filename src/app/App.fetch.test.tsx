@@ -28,6 +28,23 @@ describe('App fetch', () => {
     expect(screen.queryByRole('progressbar', { name: 'Loading devices' })).toBeNull()
   })
 
+  it('keeps the loading placeholders out of the accessibility tree until the devices arrive', async () => {
+    const request = deferred<Device[]>()
+    fetchDevicesMock.mockReturnValue(request.promise)
+    renderApp()
+
+    screen.getByRole('progressbar', { name: 'Loading devices' })
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.queryByRole('searchbox')).toBeNull()
+    expect(screen.queryByRole('combobox')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Refresh' })).toBeNull()
+
+    request.resolve(fleetFixture())
+
+    expect(await screen.findByRole('table', { name: 'Devices with open issues' })).toBeTruthy()
+    expect(screen.getAllByRole('table')).toHaveLength(1)
+  })
+
   it('shows an error with Retry when the first load fails, and loads on Retry', async () => {
     const retry = deferred<Device[]>()
     fetchDevicesMock.mockRejectedValueOnce(unavailable()).mockReturnValueOnce(retry.promise)

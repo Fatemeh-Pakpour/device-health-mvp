@@ -1,9 +1,11 @@
 import Alert from '@mui/material/Alert'
-import Button from '@mui/material/Button'
+import Box from '@mui/material/Box'
+import IconButton from '@mui/material/IconButton'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import type { RefObject } from 'react'
+import { surface } from '../app/theme'
 import type { HealthDevice, HealthIssue } from '../domain/healthTypes'
 import { displayAssetName, issueTypeLabel, statusLabel } from '../domain/labels'
 import { formatDetectedAt, formatLastSeen } from '../domain/time'
@@ -26,18 +28,33 @@ const HEADING_ID = 'device-detail-heading'
 
 function IssueItem({ issue }: { issue: HealthIssue }) {
   const open = isOpen(issue)
-  // Closed issues use the theme's secondary text colour (about 5.7:1 on the panel), not opacity, so the
+  // Closed issues use the theme's secondary text colour (7.7:1 on white), not opacity, so the
   // severity chip keeps its full contrast. The written status label means colour is never the only cue.
   const textColor = open ? 'text.primary' : 'text.secondary'
   return (
-    <Stack component="li" spacing={0.5}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+    <Stack
+      component="li"
+      spacing={1}
+      sx={{
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 2,
+        p: 2,
+        bgcolor: open ? 'background.paper' : surface.subtle,
+      }}
+    >
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 0.5 }}>
         <SeverityChip severity={issue.severity} />
-        <Typography variant="subtitle2" component="span" color={textColor}>
+        <Typography variant="subtitle2" component="span" color={textColor} sx={{ fontWeight: 600, flex: 1 }}>
           {issueTypeLabel(issue.type)}
         </Typography>
         {!open && (
-          <Typography variant="body2" component="span" color="text.secondary" sx={{ fontWeight: 600 }}>
+          <Typography
+            variant="body2"
+            component="span"
+            color="text.secondary"
+            sx={{ fontWeight: 600, border: 1, borderColor: surface.control, borderRadius: 1, px: 0.75, lineHeight: 1.6 }}
+          >
             {statusLabel(issue.status)}
           </Typography>
         )}
@@ -45,7 +62,7 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
       <Typography variant="body2" color={textColor}>
         {issue.message}
       </Typography>
-      <Typography variant="body2" color={textColor}>
+      <Typography variant="body2" color={textColor} sx={{ bgcolor: surface.muted, borderRadius: 1.5, px: 1.5, py: 1 }}>
         Suggested action: {issue.suggestedAction}
       </Typography>
       <Typography variant="caption" color="text.secondary">
@@ -68,26 +85,42 @@ function DeviceDetails({
 }) {
   return (
     <>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="body2">
           {device.asset.brand} {device.asset.machineType}
         </Typography>
-        <Typography variant="body2">
+        <Typography variant="body2" color="text.secondary">
           Serial {device.serialNumber} · {device.model} · Firmware {device.firmwareVersion}
         </Typography>
-        <Typography variant="body2">
+        <Typography variant="body2" color="text.secondary">
           {device.site.name}, {device.site.country}
         </Typography>
-        <Typography variant="body2">Last seen: {formatLastSeen(device.lastSeenAt, now).text}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          Last seen: {formatLastSeen(device.lastSeenAt, now).text}
+        </Typography>
       </Stack>
       {hiddenByFilters && <Alert severity="info">This machine is hidden by your current filters.</Alert>}
       {noOpenIssues && <Alert severity="info">This machine has no open issues, so it isn't in the list.</Alert>}
-      <Stack component="ul" spacing={2} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {sortIssuesForDetail(device.issues).map((issue) => (
           <IssueItem key={issue.id} issue={issue} />
         ))}
       </Stack>
     </>
+  )
+}
+
+function CloseGlyph() {
+  return (
+    <Box
+      component="svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      sx={{ width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }}
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </Box>
   )
 }
 
@@ -99,17 +132,52 @@ export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProp
       id="device-detail-panel"
       aria-labelledby={HEADING_ID}
       variant="outlined"
-      sx={{ p: 2, width: { xs: '100%', md: 380 }, flexShrink: 0, alignSelf: 'flex-start' }}
+      sx={{ width: { xs: '100%', md: 400 }, flexShrink: 0, alignSelf: 'flex-start', overflow: 'hidden' }}
     >
-      <Stack spacing={2}>
-        <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <Typography id={HEADING_ID} ref={headingRef} tabIndex={-1} variant="h6" component="h2">
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{ justifyContent: 'space-between', alignItems: 'flex-start', px: 2.5, py: 2, borderBottom: 1, borderColor: 'divider' }}
+      >
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="overline" color="text.secondary" sx={{ display: 'block', lineHeight: 1.6, fontWeight: 600 }}>
+            Device details
+          </Typography>
+          <Typography
+            id={HEADING_ID}
+            ref={headingRef}
+            tabIndex={-1}
+            variant="h6"
+            component="h2"
+            sx={{
+              fontWeight: 600,
+              lineHeight: 1.3,
+              overflowWrap: 'anywhere',
+              borderRadius: '2px',
+              '&:focus-visible': { outline: `2px solid ${surface.accent}`, outlineOffset: '2px' },
+            }}
+          >
             {heading}
           </Typography>
-          <Button size="small" onClick={onClose} sx={{ flexShrink: 0 }}>
-            Close details
-          </Button>
-        </Stack>
+        </Box>
+        <IconButton
+          aria-label="Close details"
+          onClick={onClose}
+          sx={{
+            flexShrink: 0,
+            width: 40,
+            height: 40,
+            border: `1px solid ${surface.control}`,
+            color: 'text.primary',
+            '&:hover': { bgcolor: surface.muted },
+            '&:active': { bgcolor: surface.border },
+            '&.Mui-focusVisible, &:focus-visible': { outline: `2px solid ${surface.accent}`, outlineOffset: '2px' },
+          }}
+        >
+          <CloseGlyph />
+        </IconButton>
+      </Stack>
+      <Stack spacing={2} sx={{ px: 2.5, py: 2 }}>
         {state.kind === 'device' ? (
           <DeviceDetails
             device={state.device}

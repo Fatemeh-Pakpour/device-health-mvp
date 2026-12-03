@@ -1,13 +1,14 @@
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
+import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useEffect, useRef, useState } from 'react'
 import { DetailPanel, type PanelState } from '../components/DetailPanel'
 import { DeviceTable } from '../components/DeviceTable'
 import { NoMatchesState, NoOpenIssuesState } from '../components/EmptyStates'
-import { LoadErrorState, LoadingState } from '../components/FetchStates'
+import { LoadErrorState, LoadingRefreshButton, LoadingState } from '../components/FetchStates'
 import { FilterBar } from '../components/FilterBar'
 import { RefreshStatus } from '../components/RefreshStatus'
 import { useDevices } from '../devices/useDevices'
@@ -34,8 +35,18 @@ function DeviceResults({
   onSelect: (id: string) => void
 }) {
   // Exactly one of the three renders: an empty fleet wins over "no matches" (D7).
-  if (rows.length === 0) return <NoOpenIssuesState />
-  if (visibleRows.length === 0) return <NoMatchesState filters={filters} onClear={onClearFilters} />
+  if (rows.length === 0)
+    return (
+      <Box sx={{ p: 3 }}>
+        <NoOpenIssuesState />
+      </Box>
+    )
+  if (visibleRows.length === 0)
+    return (
+      <Box sx={{ p: 3 }}>
+        <NoMatchesState filters={filters} onClear={onClearFilters} />
+      </Box>
+    )
   return <DeviceTable rows={visibleRows} now={now} selectedDeviceId={selectedDeviceId} onSelect={onSelect} />
 }
 
@@ -95,6 +106,7 @@ export function App() {
   // so "Retry after a failed first load" shows up as pending with an earlier error.
   const showLoadError =
     devicesQuery.isLoadingError || (devicesQuery.isPending && devicesQuery.errorUpdateCount > 0)
+  const showLoading = devicesQuery.isPending && !showLoadError
   // A failed refresh keeps the last data (status 'error', data kept), so render from data, not isSuccess.
   const data = devicesQuery.data
   // Filter the ranked list, so matching rows keep their ranked order.
@@ -103,12 +115,32 @@ export function App() {
   const panelState = getPanelState(data, selectedDeviceId, rows, visibleRows)
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
-      <Typography variant="h4" component="h1">
-        Device Health
-      </Typography>
+    <Container maxWidth="xl" sx={{ px: { xs: 2, md: 4 }, py: { xs: 3, md: 4 } }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}
+      >
+        <Box>
+          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.625rem', md: '1.875rem' } }}>
+            Device Health
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+            Machines with at least one open issue, most urgent first.
+          </Typography>
+        </Box>
+        {showLoading && <LoadingRefreshButton />}
+        {data && (
+          <RefreshStatus
+            isFetching={devicesQuery.isFetching}
+            dataUpdatedAt={devicesQuery.dataUpdatedAt}
+            now={now}
+            onRefresh={() => void devicesQuery.refetch()}
+          />
+        )}
+      </Stack>
       <Box sx={{ mt: 3 }}>
-        {devicesQuery.isPending && !showLoadError && <LoadingState />}
+        {showLoading && <LoadingState />}
         {showLoadError && (
           <LoadErrorState
             onRetry={() => void devicesQuery.refetch()}
@@ -116,19 +148,25 @@ export function App() {
           />
         )}
         {data && (
-          <Stack spacing={2}>
-            <RefreshStatus
-              isFetching={devicesQuery.isFetching}
-              dataUpdatedAt={devicesQuery.dataUpdatedAt}
-              now={now}
-              onRefresh={() => void devicesQuery.refetch()}
-            />
+          <Stack spacing={3}>
             {devicesQuery.isRefetchError && (
               <Alert severity="warning">Couldn't refresh. Showing the last loaded data.</Alert>
             )}
-            <FilterBar filters={filters} onChange={setFilters} searchInputRef={searchInputRef} />
-            <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-              <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Paper variant="outlined" sx={{ p: { xs: 2, md: 2.5 } }}>
+              <Stack direction={{ xs: 'column', lg: 'row' }} spacing={{ xs: 2, lg: 3 }} sx={{ alignItems: { lg: 'flex-end' } }}>
+                <FilterBar filters={filters} onChange={setFilters} searchInputRef={searchInputRef} />
+                {/* Matches compareRows in domain/triage.ts. Plain text, not a sort control. */}
+                <Typography variant="body2" color="text.secondary" sx={{ flex: { lg: '0 1 440px' } }}>
+                  <Box component="span" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                    Order:
+                  </Box>{' '}
+                  highest open severity (Critical → Unknown → Warning → Info), then most open issues at that severity,
+                  then the oldest issue at that severity, then device ID.
+                </Typography>
+              </Stack>
+            </Paper>
+            <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+              <Paper variant="outlined" sx={{ flex: 1, minWidth: 0, alignSelf: 'flex-start', width: '100%', overflow: 'hidden' }}>
                 <DeviceResults
                   rows={rows}
                   visibleRows={visibleRows}
@@ -138,7 +176,7 @@ export function App() {
                   selectedDeviceId={selectedDeviceId}
                   onSelect={selectDevice}
                 />
-              </Box>
+              </Paper>
               {panelState && (
                 <DetailPanel state={panelState} now={now} onClose={closePanel} headingRef={panelHeadingRef} />
               )}

@@ -1,15 +1,15 @@
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
-import Table from '@mui/material/Table'
 import TableBody from '@mui/material/TableBody'
 import TableCell from '@mui/material/TableCell'
 import TableContainer from '@mui/material/TableContainer'
-import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import Typography from '@mui/material/Typography'
+import { surface } from '../app/theme'
 import { displayAssetName } from '../domain/labels'
 import { formatLastSeen } from '../domain/time'
 import type { DeviceRow } from '../domain/triage'
+import { DeviceTableShell } from './DeviceTableShell'
 import { SeverityChip } from './SeverityChip'
 
 interface DeviceTableProps {
@@ -19,13 +19,16 @@ interface DeviceTableProps {
   onSelect: (id: string) => void
 }
 
+const MONOSPACE = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+
 function LastSeenCell({ iso, now }: { iso: string | null; now: number }) {
   const lastSeen = formatLastSeen(iso, now)
   return (
     <TableCell>
       <span>{lastSeen.text}</span>
       {lastSeen.note && (
-        <Typography variant="caption" color="warning.dark" sx={{ display: 'block' }}>
+        // MUI's warning.dark is 3.8:1 on white; this orange is 5.4:1.
+        <Typography variant="caption" sx={{ display: 'block', color: surface.note }}>
           {lastSeen.note}
         </Typography>
       )}
@@ -36,17 +39,7 @@ function LastSeenCell({ iso, now }: { iso: string | null; now: number }) {
 export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTableProps) {
   return (
     <TableContainer>
-      <Table aria-label="Devices with open issues">
-        <TableHead>
-          <TableRow>
-            <TableCell>Asset</TableCell>
-            <TableCell>Serial number</TableCell>
-            <TableCell>Model</TableCell>
-            <TableCell>Most severe open issue</TableCell>
-            <TableCell align="right">Open issues</TableCell>
-            <TableCell>Last seen</TableCell>
-          </TableRow>
-        </TableHead>
+      <DeviceTableShell label="Devices with open issues">
         <TableBody>
           {rows.map(({ device, representative, openCount }) => {
             const selected = device.id === selectedDeviceId
@@ -56,9 +49,18 @@ export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTab
                 hover
                 selected={selected}
                 onClick={() => onSelect(device.id)}
-                sx={{ cursor: 'pointer' }}
+                sx={{
+                  cursor: 'pointer',
+                  '&.MuiTableRow-hover:hover': { bgcolor: surface.subtle },
+                  // An inset accent on the first cell, so selection never shifts the columns.
+                  '&.Mui-selected, &.Mui-selected:hover': {
+                    bgcolor: surface.selected,
+                    '& > td:first-of-type': { boxShadow: `inset 4px 0 0 ${surface.accent}` },
+                  },
+                  '&:last-child td': { borderBottom: 0 },
+                }}
               >
-                <TableCell>
+                <TableCell sx={{ minWidth: 160 }}>
                   {/* The keyboard path into the panel; the row click is a mouse convenience (D11). */}
                   <Link
                     component="button"
@@ -71,16 +73,29 @@ export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTab
                       event.stopPropagation()
                       onSelect(device.id)
                     }}
-                    sx={{ textAlign: 'left', fontWeight: selected ? 600 : undefined }}
+                    sx={{
+                      textAlign: 'left',
+                      fontSize: 'inherit',
+                      fontWeight: 600,
+                      fontStyle: device.asset.name == null ? 'italic' : undefined,
+                      color: 'text.primary',
+                      borderRadius: '2px',
+                      '&:focus-visible, &.Mui-focusVisible': {
+                        outline: `2px solid ${surface.accent}`,
+                        outlineOffset: '2px',
+                      },
+                    }}
                   >
                     {displayAssetName(device)}
                   </Link>
                 </TableCell>
-                <TableCell>{device.serialNumber}</TableCell>
+                <TableCell sx={{ fontFamily: MONOSPACE, color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                  {device.serialNumber}
+                </TableCell>
                 <TableCell>{device.model}</TableCell>
-                <TableCell>
+                <TableCell sx={{ minWidth: 220 }}>
                   {representative && (
-                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <Stack spacing={0.75} sx={{ alignItems: 'flex-start' }}>
                       <SeverityChip severity={representative.severity} />
                       <span>{representative.message}</span>
                     </Stack>
@@ -92,7 +107,7 @@ export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTab
             )
           })}
         </TableBody>
-      </Table>
+      </DeviceTableShell>
     </TableContainer>
   )
 }
