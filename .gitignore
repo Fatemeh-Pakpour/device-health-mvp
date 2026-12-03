@@ -7,7 +7,6 @@ dist/
 Thumbs.db
 
 # Personal planning, not part of the deliverable
-TIME_LOG.md
 docs/INTERVIEW_PREP.md
 
 # Local AI tooling (third-party skills), not part of the deliverable

@@ -41,7 +41,7 @@ These apply to every task. Each task's own requirements include this section.
 **Protected areas.** Do not edit:
 - `src/api/*` after the move. While developing you may change the failure rate locally for a manual check (allowed by the `mockApi.ts` header), but revert it before any commit and verify with the hash check in Task 1.
 - `docs/superpowers/specs/2026-12-02-device-health-design.md`.
-- The private files `TIME_LOG.md` and `docs/INTERVIEW_PREP.md` (gitignored, never committed).
+- The private file `docs/INTERVIEW_PREP.md` (gitignored, never committed).
 - The existing `.gitignore` entries (merge new ones, don't overwrite).
 
 **Out of scope (agreed):** Acknowledge (D1), large-fleet mode, virtualization and server-side pagination (spec "Out of scope"), polling and server push (D9), routing and a 404 page (D8, D13).
@@ -50,7 +50,7 @@ These apply to every task. Each task's own requirements include this section.
 - Get a fetched list on screen early (Task 2), then add the domain rules test-first as they are wired in.
 - Selective TDD: pure Vitest tests for the domain rules, and RTL + `user-event` tests only where behaviour matters (fetch states, refresh, filters, panel and focus, ErrorBoundary). Layout is checked by eye, not with styling tests.
 - `NOTES.md` (repo root) collects README material from Task 1 onwards. Each task appends its decisions, surprises and AI notes. Task 8 folds it into `README.md` and deletes it.
-- Timebox: 3–4 h in total (brief). The private budget is in `TIME_LOG.md`. **More than 20 min behind a checkpoint:** stop and ask the developer which item to cut. The previously agreed cut order was (1) "Updated X ago", (2) the "hidden by filters" panel message, (3) responsive polish beyond usable stacking. **Never cut:** keyboard access, a usable narrow layout, R1–R6, the README, the domain tests, the failed-refresh test.
+- Timebox: 3–4 h in total (brief). **More than 20 min behind a checkpoint:** stop and ask the developer which item to cut. The previously agreed cut order was (1) "Updated X ago", (2) the "hidden by filters" panel message, (3) responsive polish beyond usable stacking. **Never cut:** keyboard access, a usable narrow layout, R1–R6, the README, the domain tests, the failed-refresh test.
 
 **Commit-message style.** Conventional Commits, lower-case imperative, as in the existing history (`docs: add case study brief and starter kit`, `chore: add Device Health starter kit`). Every task gives its exact message. Never squash (brief).
 
@@ -81,7 +81,7 @@ These apply to every task. Each task's own requirements include this section.
 5. **`retry: 1` placement.** It lives in `createQueryClient()` defaults rather than in `useDevices`, because hook-level options override client defaults and D10 requires retries off in tests. The behaviour is unchanged. D2's "the hook holds the query options" is then only partly true (key, `queryFn` and `staleTime` stay in the hook).
 6. **No optional task.** The design names no optional task (Acknowledge is out of scope by D1). The old three-item cut list is kept as a contingency that needs your approval at the time (see Way of working).
 7. **Copy and edge rules the spec leaves open**, decided here: all user-facing copy in the task Behaviour tables; a past time under 60 s shows "Just now"; Refresh is disabled while a request is in flight; search matches the real asset name only, so "unnamed" does not find "Unnamed asset" rows; when the selected row isn't in the list, closing the panel moves focus to the search field; `en-GB` locale with the browser's time zone.
-8. **Time.** TDD plus a review checkpoint on every task is tight for 3–4 h. Watch `TIME_LOG.md`.
+8. **Time.** TDD plus a review checkpoint on every task is tight for 3–4 h. Watch the timebox.
 9. **Untracked plan and spec.** `docs/superpowers/` is untracked. Commit it before Task 1 if you want it in the history (suggested message: `docs: add design and implementation plan`).
 
 ---
@@ -629,7 +629,7 @@ Not applicable: navigation resets (no routing, D8) and conflicting updates (no m
 - Data surprises: the spec's facts table, including dev_0151 and the 146 silent devices (A6).
 - Testing: the three test groups (triage rules, normalization and time, failed refresh and request states) and what each one protects.
 - AI: the exact planning and fetching-disagreement content the spec requires.
-- Time spent: the rough total only, which the developer copies from `TIME_LOG.md`. **Ask the developer for the number.** Never read or quote the log's detail.
+- Time spent: the rough total only. **Ask the developer for the number.**
 
 **Steps**
 - [ ] **Step 1 (documentation, no failing test):** write the checklist to check against. The nine headings above, the spec's README items 1–9 and the content rules above.

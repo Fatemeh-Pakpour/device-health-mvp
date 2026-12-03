@@ -34,7 +34,7 @@ Before handing work back, run lint, typecheck, tests, then the API hash check (p
 - Bad backend data is handled once, in `normalizeDevices()`, with a `console.warn` per bad value, never during render. Formatting helpers must not throw on bad values: for example, `Intl.DateTimeFormat` throws on an invalid date.
 - Request failures come only from query state (`isLoadingError`, `isRefetchError`). `throwOnError` stays off. `ErrorBoundary` is for render errors only.
 - MUI core with `sx` only. No DataGrid, icons package, router, schema library or date library. Add no dependency that design decision D10 doesn't list without asking.
-- Never commit private or local-only files: `TIME_LOG.md`, `docs/INTERVIEW_PREP.md` and the other paths in `.gitignore`. Don't force-add ignored files or remove `.gitignore` entries.
+- Never commit private or local-only files: `docs/INTERVIEW_PREP.md` and the other paths in `.gitignore`. Don't force-add ignored files or remove `.gitignore` entries.
 - **Don't stage, commit, push, stash or rewrite git history unless the developer explicitly asks.** At a commit boundary, stop with a summary and a proposed Conventional Commits message (lower-case imperative, e.g. `feat: add device detail panel`).
 
 ## Testing conventions

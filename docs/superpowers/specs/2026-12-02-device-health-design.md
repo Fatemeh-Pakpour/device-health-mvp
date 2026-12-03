@@ -2,7 +2,6 @@
 
 This is the authoritative design for the MVP: what to build and why. The authoritative implementation plan (how and in what order) is `docs/superpowers/plans/2026-12-02-device-health.md`. The two files don't repeat each other.
 The decisions below came out of a planning ("grilling") session before any code was written, and were then reviewed against the brief and the starter files. Each one gives the decision first and then why.
-The private time log is in `TIME_LOG.md`, which is gitignored and not part of the submission.
 
 ## Goal
 
