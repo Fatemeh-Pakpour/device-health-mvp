@@ -24,6 +24,7 @@ npm run build      # type-check + production build
 - **Request states:** loading, first-load error with Retry, "Updating…", "Updated X ago", and a manual Refresh. A failed refresh keeps the last data and shows a warning banner.
 - **Empty states:** "No machines currently have open issues" vs. "No machines match your filters" (names the active filters, with "Clear filters").
 - **Safety net:** a top-level error boundary shows "Something went wrong" with Reload instead of a blank page.
+- **Visual design:** styled after a design reference, using the MUI theme and `sx` only, with no change to behaviour. It has card surfaces, tinted severity chips (each meets WCAG AA), a skeleton table while the first load runs, and a round close button with an X. `docs/UI_POLISH.md` records what changed and what deliberately didn't.
 
 ## Decisions I made and why (structure, state, default ordering, libraries, anything you weighed up)
 
@@ -86,14 +87,13 @@ The "most severe open issue" column uses the same rule: highest severity, then o
 
 **Bundle**
 - **The mock data loads separately.** `useDevices` loads the mock API with a dynamic `import()`, so the ~180 kB `devices.json` that `mockApi.ts` bundles becomes its own chunk. It's fetched during "Loading devices…", like a real API response.
-- **Libraries are split into their own chunks:** React, MUI + Emotion, and the rest, via Rolldown `codeSplitting`. The total size is the same, but library chunks stay cached across app deploys, and no chunk is over Vite's 500 kB warning. The app code itself is about 16 kB.
+- **Libraries are split into their own chunks:** React, MUI + Emotion, and the rest, via Rolldown `codeSplitting`. The total size is the same, but library chunks stay cached across app deploys, and no chunk is over Vite's 500 kB warning. The app code itself is about 23 kB (8 kB gzipped).
 
 ## What I cut, and why
 
 - **Acknowledge.** It isn't one of the six MVP requirements. The structure leaves room for it (`useMutation` plus invalidating the devices query).
 - **Large-fleet mode (~19,000 devices), list virtualization and server-side pagination.** The brief's fleet is 240 devices, the starter kit says large-fleet mode isn't needed, and the API has no paging parameters. The scaling design is in the next-steps section.
 - **A sort control.** One clear default order answers "which one first?" better than making Jonas choose.
-- **A visual design pass.** The UI uses MUI's default look with one small theme. I prioritised behaviour, tests and accessibility within the timebox.
 
 ## Things in the data that surprised me
 
@@ -165,8 +165,7 @@ Measured on `devices.json` (240 devices).
 ## If I had 2 more days / 2 more weeks
 
 **2 more days**
-- **Acknowledge:** `useMutation`, then invalidate the devices query, with the acknowledged issue dimmed in the panel.
-- **A visual design pass,** done through the theme first so behaviour and tests stay unchanged.
+- **Acknowledge:** `useMutation`, then invalidate the devices query, with the acknowledged issue shown in muted text in the panel.
 - **End-to-end tests in a real browser** (Playwright) for the unhappy paths: failed load, failed refresh with the panel open, keyboard and 375 px layout.
 - **Retrying a failed chunk load:** if the lazily loaded mock-API chunk fails to download, some browsers keep failing that import until the page is reloaded.
 
