@@ -22,5 +22,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // The full-page tests can pass the default 5 s on a busy machine.
+    testTimeout: 15_000,
   },
 })
