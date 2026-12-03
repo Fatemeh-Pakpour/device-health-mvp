@@ -78,6 +78,28 @@ describe('normalize', () => {
     expect(device.lastSeenAt).toBeNull()
   })
 
+  it('treats a blank asset name as missing, so the device keeps a readable name button', () => {
+    const [device] = normalizeDevices([makeDevice({ asset: { name: '  ', brand: 'Volvo', machineType: 'Excavator' } })])
+
+    expect(device.asset.name).toBeNull()
+  })
+
+  it.each([
+    { field: 'asset.name', raw: makeDevice({ asset: { name: offContract(null), brand: 'JLG', machineType: 'Boom lift' } }) },
+    { field: 'serialNumber', raw: makeDevice({ serialNumber: offContract(null) }) },
+    { field: 'lastSeenAt', raw: makeDevice({ lastSeenAt: offContract(null) }) },
+    { field: 'lastSeenAt', raw: makeDevice({ lastSeenAt: 'not-a-date' }) },
+    { field: 'iss_t001 type', raw: makeDevice({ issues: [makeIssue({ type: offContract(null) })] }) },
+    { field: 'iss_t001 status', raw: makeDevice({ issues: [makeIssue({ status: offContract('snoozed') })] }) },
+    { field: 'iss_t001 detectedAt', raw: makeDevice({ issues: [makeIssue({ detectedAt: 'not-a-date' })] }) },
+  ])('warns once, naming the device and $field, for a bad value', ({ field, raw }) => {
+    normalizeDevices([raw])
+
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(String(warn.mock.calls[0][0])).toContain('dev_t001')
+    expect(String(warn.mock.calls[0][0])).toContain(field)
+  })
+
   it('does not warn for valid devices', () => {
     const raw = makeDevice()
     const [device] = normalizeDevices([raw])

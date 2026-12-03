@@ -46,6 +46,13 @@ describe('filters', () => {
     expect(matchesFilters(row('dev_f'), search('unnamed'))).toBe(false)
   })
 
+  it('searching does not crash on a device without a serial number', () => {
+    const [noSerial] = buildDeviceRows(normalizeDevices([makeDevice({ serialNumber: offContract(null) })]))
+
+    expect(matchesFilters(noSerial, search('zzz'))).toBe(false)
+    expect(matchesFilters(noSerial, search('exc-100'))).toBe(true)
+  })
+
   it('a critical+warning device appears under Critical, not Warning', () => {
     expect(matchesFilters(row('dev_a'), { query: '', severity: 'critical' })).toBe(true)
     expect(matchesFilters(row('dev_a'), { query: '', severity: 'warning' })).toBe(false)
