@@ -11,6 +11,8 @@ export function DeviceTableShell({ label, children }: { label?: string; children
     <Table
       aria-label={label}
       sx={{
+        // MUI lightens the divider colour for cells until it is almost white, so set it directly.
+        '& th, & td': { borderColor: 'divider' },
         '& th': {
           bgcolor: surface.subtle,
           color: 'text.secondary',

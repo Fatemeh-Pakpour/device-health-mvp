@@ -130,6 +130,44 @@ describe('App detail', () => {
     within(screen.getByRole('complementary', { name: 'CRA-100 Liebherr Crane' })).getByText('Modbus timeout')
   })
 
+  it('labels an issue with no type or an unknown status instead of crashing', async () => {
+    fetchDevicesMock.mockResolvedValue([
+      makeDevice({
+        issues: [
+          makeIssue({ id: 'iss_no_type', type: offContract(null) }),
+          makeIssue({ id: 'iss_odd_status', status: offContract('snoozed') }),
+        ],
+      }),
+    ])
+    const { user } = await renderLoaded()
+
+    await user.click(nameButton('EXC-100 Volvo Excavator'))
+
+    const panel = screen.getByRole('complementary', { name: 'EXC-100 Volvo Excavator' })
+    within(panel).getByText('Unknown issue type')
+    within(panel).getByText('Unknown status')
+  })
+
+  it('shows the last-seen fallback once, without a doubled label', async () => {
+    fetchDevicesMock.mockResolvedValue(fleetFixture())
+    const { user } = await renderLoaded()
+
+    await user.click(nameButton('BOO-541 JLG Boom lift'))
+
+    within(screen.getByRole('complementary', { name: 'BOO-541 JLG Boom lift' })).getByText('Last seen unavailable')
+  })
+
+  it('flags a last-seen time in the future in the panel too', async () => {
+    fetchDevicesMock.mockResolvedValue([makeDevice({ lastSeenAt: isoMinutesAgo(-60) })])
+    const { user } = await renderLoaded()
+
+    await user.click(nameButton('EXC-100 Volvo Excavator'))
+
+    within(screen.getByRole('complementary', { name: 'EXC-100 Volvo Excavator' })).getByText(
+      /^Last seen: .+ · Timestamp is in the future$/,
+    )
+  })
+
   it('switching devices shows only the newly selected device', async () => {
     fetchDevicesMock.mockResolvedValue(fleetFixture())
     const { user } = await renderLoaded()

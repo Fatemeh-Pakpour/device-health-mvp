@@ -30,7 +30,7 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
   const open = isOpen(issue)
   // Closed issues use the theme's secondary text colour (7.7:1 on white), not opacity, so the
   // severity chip keeps its full contrast. The written status label means colour is never the only cue.
-  const textColor = open ? 'text.primary' : 'text.secondary'
+  const textColor = open ? 'textPrimary' : 'textSecondary'
   return (
     <Stack
       component="li"
@@ -38,7 +38,7 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
       sx={{
         border: 1,
         borderColor: 'divider',
-        borderRadius: 2,
+        borderRadius: 1,
         p: 2,
         bgcolor: open ? 'background.paper' : surface.subtle,
       }}
@@ -52,8 +52,8 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
           <Typography
             variant="body2"
             component="span"
-            color="text.secondary"
-            sx={{ fontWeight: 600, border: 1, borderColor: surface.control, borderRadius: 1, px: 0.75, lineHeight: 1.6 }}
+            color="textSecondary"
+            sx={{ fontWeight: 600, border: 1, borderColor: surface.control, borderRadius: 0.5, px: 0.75, lineHeight: 1.6 }}
           >
             {statusLabel(issue.status)}
           </Typography>
@@ -62,14 +62,21 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
       <Typography variant="body2" color={textColor}>
         {issue.message}
       </Typography>
-      <Typography variant="body2" color={textColor} sx={{ bgcolor: surface.muted, borderRadius: 1.5, px: 1.5, py: 1 }}>
+      <Typography variant="body2" color={textColor} sx={{ bgcolor: surface.muted, borderRadius: 0.75, px: 1.5, py: 1 }}>
         Suggested action: {issue.suggestedAction}
       </Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         {formatDetectedAt(issue.detectedAt)}
       </Typography>
     </Stack>
   )
+}
+
+function lastSeenLine(iso: string | null, now: number): string {
+  const { kind, text, note } = formatLastSeen(iso, now)
+  // The fallback text already says "Last seen".
+  if (kind === 'unavailable') return text
+  return note ? `Last seen: ${text} · ${note}` : `Last seen: ${text}`
 }
 
 function DeviceDetails({
@@ -89,14 +96,14 @@ function DeviceDetails({
         <Typography variant="body2">
           {device.asset.brand} {device.asset.machineType}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           Serial {device.serialNumber} · {device.model} · Firmware {device.firmwareVersion}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {device.site.name}, {device.site.country}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Last seen: {formatLastSeen(device.lastSeenAt, now).text}
+        <Typography variant="body2" color="textSecondary">
+          {lastSeenLine(device.lastSeenAt, now)}
         </Typography>
       </Stack>
       {hiddenByFilters && <Alert severity="info">This machine is hidden by your current filters.</Alert>}
@@ -140,7 +147,7 @@ export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProp
         sx={{ justifyContent: 'space-between', alignItems: 'flex-start', px: 2.5, py: 2, borderBottom: 1, borderColor: 'divider' }}
       >
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="overline" color="text.secondary" sx={{ display: 'block', lineHeight: 1.6, fontWeight: 600 }}>
+          <Typography variant="overline" color="textSecondary" sx={{ display: 'block', lineHeight: 1.6, fontWeight: 600 }}>
             Device details
           </Typography>
           <Typography
