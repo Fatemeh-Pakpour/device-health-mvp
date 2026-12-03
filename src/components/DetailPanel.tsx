@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography'
 import type { RefObject } from 'react'
 import { surface } from '../app/theme'
 import type { HealthDevice, HealthIssue } from '../domain/healthTypes'
-import { displayAssetName, issueTypeLabel, statusLabel } from '../domain/labels'
+import { displayAssetName, displaySerial, issueTypeLabel, statusLabel } from '../domain/labels'
 import { formatDetectedAt, formatLastSeen } from '../domain/time'
 import { isOpen, sortIssuesForDetail } from '../domain/triage'
 import { SeverityChip } from './SeverityChip'
@@ -97,7 +97,7 @@ function DeviceDetails({
           {device.asset.brand} {device.asset.machineType}
         </Typography>
         <Typography variant="body2" color="textSecondary">
-          Serial {device.serialNumber} · {device.model} · Firmware {device.firmwareVersion}
+          Serial {displaySerial(device)} · {device.model} · Firmware {device.firmwareVersion}
         </Typography>
         <Typography variant="body2" color="textSecondary">
           {device.site.name}, {device.site.country}

@@ -5,6 +5,11 @@ export function displayAssetName(device: HealthDevice): string {
   return device.asset.name ?? 'Unnamed asset'
 }
 
+// The contract always sends a serial; normalizeDevices() turns a missing one into '' and warns.
+export function displaySerial(device: HealthDevice): string {
+  return device.serialNumber === '' ? 'Unavailable' : device.serialNumber
+}
+
 const SEVERITY_LABELS = {
   critical: 'Critical',
   unknown: 'Unknown',

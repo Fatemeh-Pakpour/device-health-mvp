@@ -157,6 +157,17 @@ describe('App detail', () => {
     within(screen.getByRole('complementary', { name: 'BOO-541 JLG Boom lift' })).getByText('Last seen unavailable')
   })
 
+  it('shows a missing serial number as unavailable in the panel', async () => {
+    fetchDevicesMock.mockResolvedValue([makeDevice({ serialNumber: offContract(null) })])
+    const { user } = await renderLoaded()
+
+    await user.click(nameButton('EXC-100 Volvo Excavator'))
+
+    within(screen.getByRole('complementary', { name: 'EXC-100 Volvo Excavator' })).getByText(
+      'Serial Unavailable · TU700 · Firmware 25.4',
+    )
+  })
+
   it('flags a last-seen time in the future in the panel too', async () => {
     fetchDevicesMock.mockResolvedValue([makeDevice({ lastSeenAt: isoMinutesAgo(-60) })])
     const { user } = await renderLoaded()

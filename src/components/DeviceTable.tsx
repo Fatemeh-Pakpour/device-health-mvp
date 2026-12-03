@@ -6,7 +6,7 @@ import TableContainer from '@mui/material/TableContainer'
 import TableRow from '@mui/material/TableRow'
 import Typography from '@mui/material/Typography'
 import { surface } from '../app/theme'
-import { displayAssetName } from '../domain/labels'
+import { displayAssetName, displaySerial } from '../domain/labels'
 import { formatLastSeen } from '../domain/time'
 import type { DeviceRow } from '../domain/triage'
 import { DeviceTableShell } from './DeviceTableShell'
@@ -90,7 +90,7 @@ export function DeviceTable({ rows, now, selectedDeviceId, onSelect }: DeviceTab
                   </Link>
                 </TableCell>
                 <TableCell sx={{ fontFamily: MONOSPACE, color: 'text.secondary', whiteSpace: 'nowrap' }}>
-                  {device.serialNumber}
+                  {displaySerial(device)}
                 </TableCell>
                 <TableCell>{device.model}</TableCell>
                 <TableCell sx={{ minWidth: 220 }}>
