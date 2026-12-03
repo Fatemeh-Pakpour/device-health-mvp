@@ -3,6 +3,7 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { formatRelativeTime } from '../domain/time'
+import { useRestoreFocus } from './useRestoreFocus'
 
 interface RefreshStatusProps {
   isFetching: boolean
@@ -31,8 +32,10 @@ function RefreshGlyph() {
 }
 
 export function RefreshButton({ onClick, disabled }: { onClick?: () => void; disabled: boolean }) {
+  const buttonRef = useRestoreFocus(disabled)
   return (
     <Button
+      ref={buttonRef}
       variant="outlined"
       onClick={onClick}
       disabled={disabled}
@@ -47,7 +50,7 @@ export function RefreshButton({ onClick, disabled }: { onClick?: () => void; dis
 export function RefreshStatus({ isFetching, dataUpdatedAt, now, onRefresh }: RefreshStatusProps) {
   return (
     <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" color="textSecondary">
         {isFetching ? 'Updating…' : updatedText(dataUpdatedAt, now)}
       </Typography>
       <RefreshButton onClick={onRefresh} disabled={isFetching} />

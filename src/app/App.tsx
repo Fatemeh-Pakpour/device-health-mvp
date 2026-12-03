@@ -11,6 +11,7 @@ import { NoMatchesState, NoOpenIssuesState } from '../components/EmptyStates'
 import { LoadErrorState, LoadingRefreshButton, LoadingState } from '../components/FetchStates'
 import { FilterBar } from '../components/FilterBar'
 import { RefreshStatus } from '../components/RefreshStatus'
+import { useRestoreFocus } from '../components/useRestoreFocus'
 import { useDevices } from '../devices/useDevices'
 import { EMPTY_FILTERS, matchesFilters, type Filters } from '../domain/filters'
 import type { HealthDevice } from '../domain/healthTypes'
@@ -72,13 +73,18 @@ function getPanelState(
 
 export function App() {
   const devicesQuery = useDevices()
-  const now = useNow()
+  const clock = useNow()
+  // The clock only ticks every 30 s, and not while the computer sleeps. A response that just arrived is newer than that,
+  // and against a stale clock its recent "last seen" times would look like they are in the future.
+  const now = Math.max(clock, devicesQuery.dataUpdatedAt, devicesQuery.errorUpdatedAt)
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null)
   // Bumped only by a user opening a device, so background refetches never move focus.
   const [focusRequest, setFocusRequest] = useState(0)
   const panelHeadingRef = useRef<HTMLHeadingElement>(null)
+  // A successful Retry removes the Retry button, so its focus goes to the search field, like "Clear filters" does.
+  const retryButtonRef = useRestoreFocus(devicesQuery.isFetching, searchInputRef)
 
   useEffect(() => {
     if (focusRequest > 0) panelHeadingRef.current?.focus()
@@ -125,7 +131,7 @@ export function App() {
           <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.625rem', md: '1.875rem' } }}>
             Device Health
           </Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+          <Typography color="textSecondary" sx={{ mt: 0.5 }}>
             Machines with at least one open issue, most urgent first.
           </Typography>
         </Box>
@@ -145,6 +151,7 @@ export function App() {
           <LoadErrorState
             onRetry={() => void devicesQuery.refetch()}
             isRetrying={devicesQuery.isFetching}
+            retryButtonRef={retryButtonRef}
           />
         )}
         {data && (
@@ -156,7 +163,7 @@ export function App() {
               <Stack direction={{ xs: 'column', lg: 'row' }} spacing={{ xs: 2, lg: 3 }} sx={{ alignItems: { lg: 'flex-end' } }}>
                 <FilterBar filters={filters} onChange={setFilters} searchInputRef={searchInputRef} />
                 {/* Matches compareRows in domain/triage.ts. Plain text, not a sort control. */}
-                <Typography variant="body2" color="text.secondary" sx={{ flex: { lg: '0 1 440px' } }}>
+                <Typography variant="body2" color="textSecondary" sx={{ flex: { lg: '0 1 440px' } }}>
                   <Box component="span" sx={{ fontWeight: 600, color: 'text.primary' }}>
                     Order:
                   </Box>{' '}

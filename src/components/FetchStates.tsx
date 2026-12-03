@@ -11,6 +11,7 @@ import TableCell from '@mui/material/TableCell'
 import TableContainer from '@mui/material/TableContainer'
 import TableRow from '@mui/material/TableRow'
 import Typography from '@mui/material/Typography'
+import type { RefObject } from 'react'
 import { surface } from '../app/theme'
 import { EMPTY_FILTERS } from '../domain/filters'
 import { DeviceTableShell } from './DeviceTableShell'
@@ -126,7 +127,7 @@ function LoadingCard() {
           />
           <Box>
             <Typography sx={{ fontWeight: 600 }}>Loading devices…</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               Checking your fleet for open issues.
             </Typography>
           </Box>
@@ -150,14 +151,15 @@ function LoadingCard() {
 interface LoadErrorStateProps {
   onRetry: () => void
   isRetrying: boolean
+  retryButtonRef: RefObject<HTMLButtonElement | null>
 }
 
-export function LoadErrorState({ onRetry, isRetrying }: LoadErrorStateProps) {
+export function LoadErrorState({ onRetry, isRetrying, retryButtonRef }: LoadErrorStateProps) {
   return (
     <Alert
       severity="error"
       action={
-        <Button color="inherit" size="small" onClick={onRetry} disabled={isRetrying}>
+        <Button ref={retryButtonRef} color="inherit" size="small" onClick={onRetry} disabled={isRetrying}>
           {isRetrying ? 'Retrying…' : 'Retry'}
         </Button>
       }
