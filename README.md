@@ -90,7 +90,7 @@ The "most severe open issue" column uses the same rule: highest severity, then o
 
 **Bundle**
 - **The mock data loads separately.** `useDevices` loads the mock API with a dynamic `import()`, so the ~180 kB `devices.json` that `mockApi.ts` bundles becomes its own chunk. It's fetched during "Loading devices…", like a real API response.
-- **Libraries are split into their own chunks:** React, MUI + Emotion, and the rest, via Rolldown `codeSplitting`. The total size is the same, but library chunks stay cached across app deploys, and no chunk is over Vite's 500 kB warning. The app code itself is about 23 kB (8 kB gzipped).
+- **Libraries are split into their own chunks:** React, MUI + Emotion, and the rest, via Rolldown `codeSplitting`. The total size is the same, but library chunks stay cached across app deploys, and no chunk is over Vite's 500 kB warning. The app code itself is about 25 kB (9 kB gzipped).
 
 ## What I cut, and why
 
@@ -185,4 +185,10 @@ Measured on `devices.json` (240 devices).
 
 ## Time spent
 
-About **TODO** hours in total.
+About **4 hours** in total.
+
+I did this on a disrupted day: I couldn't find 4 hours in a row, so I worked in short blocks whenever I had free time. I tracked each block to keep the total honest.
+
+- **Planning and brainstorming: about 1 hour.** Reading the brief and the data, deciding the ordering rules and assumptions, and writing the design and plan with AI.
+- **Building: about 2 hours.** Implementing the plan task by task with AI, test-first, with a review after each task.
+- **UI/UX and review: about 1 hour.** Visual design polish, then a final code review and the fixes it found.
