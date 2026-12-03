@@ -40,6 +40,7 @@ npm run build      # type-check + production build
 - **UI state is local `useState` in `App`:** search, severity filter and the selected device. Visible rows are derived on every render, and sorting always runs on a new array, never on the cached query data.
 - **`retry: 1`.** The API fails 15% of the time and takes 0.4–1.2 s. One silent retry cuts visible failures to about 2.25%, with a worst wait of about 3.4 s before the error shows. The default `retry: 3` gets to about 0.05%, but the worst wait is about 12 s of spinner. One retry gets most of the benefit and lets Jonas act quickly.
 - **Refresh:** `staleTime` is 60 s, refetch on window focus stays on, and there's a Refresh button. No polling.
+- **Offline requests:** `networkMode: 'always'` attempts requests even when the browser reports that it is offline, rather than pausing them. A failed Refresh keeps the last loaded data and shows the refresh-error banner. Reconnect refetching is explicitly enabled. The supplied mock API runs locally, so being offline alone does not make it fail.
 
 **Default ordering** (one fixed order, no sort control, computed from open issues only):
 1. Worst open severity: Critical > Unknown > Warning > Info.
@@ -60,6 +61,7 @@ The "most severe open issue" column uses the same rule: highest severity, then o
 
 **Bad data and time display**
 - **Bad data is handled once,** in `normalizeDevices()`, with a `console.warn` for each bad value. Never during render.
+- **Missing serial numbers:** the table and the detail panel show "Unavailable". The normalized value stays empty, so the display fallback does not become searchable serial data.
 - **Time display:** "Last seen" is relative ("5 minutes ago") via native `Intl`, re-rendered every 30 s.
   - **Clock skew:** a timestamp up to 10 minutes in the future counts as clock skew and reads "Just now". Further ahead shows the exact time plus "Timestamp is in the future". Values are never clamped.
   - **Missing or unreadable:** shows "Last seen unavailable".
@@ -67,7 +69,8 @@ The "most severe open issue" column uses the same rule: highest severity, then o
 
 **Accessibility**
 - Every device name is a real `<button>`. The severity filter is a native `<select>`.
-- Focus moves only on user actions: opening the panel focuses its heading. Closing returns focus to the row's button, or to the search field if the row is hidden. "Clear filters" also moves focus to the search field.
+- Opening the panel focuses its heading. Closing returns focus to the row's button, or to the search field if the row is hidden. "Clear filters" also moves focus to the search field.
+- If Refresh or Retry loses focus while disabled, focus returns to that button when the request finishes. A successful user-triggered Retry removes its button, so focus goes to search instead. Moving focus to another control or leaving the window while waiting cancels restoration. Initial loading and background recovery never focus search; a background refresh can restore focus to Refresh if it was already focused.
 - Severity and status always have a text label, not just a colour. Unknown has its own purple chip so it never reads as a real API severity, and selected-row styling doesn't reuse the severity colours. Every text/background pair meets WCAG AA. Closed issues use muted text rather than opacity, so the severity chips keep their contrast.
 
 **Assumptions** (not in the brief):
@@ -118,7 +121,7 @@ Measured on `devices.json` (240 devices).
 
 ## Testing: what I tested and why
 
-107 tests in 12 files (`npm test`). Pure functions get plain unit tests. User-visible behaviour gets React Testing Library + user-event tests that mock only `fetchDevices` and use a fresh query client with retries off. Layout is checked by eye.
+109 tests in 12 files (`npm test`). Pure functions get plain unit tests. User-visible behaviour gets React Testing Library + user-event tests that mock only `fetchDevices` and use a fresh query client with retries off. Layout is checked by eye.
 
 - **Triage rules** (`triage.test.ts`, `filters.test.ts`): they decide what Jonas sees first, and a silent mistake would send him to the wrong machine.
   - Only `open` counts.
@@ -135,12 +138,15 @@ Measured on `devices.json` (240 devices).
   - Loading, first-load error and Retry, and a retry that fails again.
   - Refresh is disabled with "Updating…" while a request is in flight.
   - A failed refresh keeps the list and the open panel and shows the banner, and the next success clears it.
+  - Refresh attempts a request while offline and shows the banner if that request fails.
   - A render crash shows the fallback.
 - **Panel, filters and focus** (`App.filters`, `App.detail`, `DeviceTable` tests):
   - Both empty states, and "Clear filters" restoring the ranked list.
   - One click selects exactly once.
   - The panel keeps its selection when filters hide the row, and handles a device that disappears or loses all its open issues.
   - Focus moves to the panel and back, and a background refresh never steals focus.
+  - Refresh and Retry restore lost keyboard focus after success or failure, respect focus changes and window switches, and successful Retry focuses search only when appropriate.
+  - A missing serial number has a visible fallback in both the table and detail panel.
 - Tests were written before the code and seen failing. Tests added later for behaviour that already worked were checked by breaking the code on purpose. That caught one test that couldn't fail: TanStack Query keeps the same data object when a refetch returns identical data, so the test needed different data.
 
 ## How I used AI (tools, what for, what you changed or threw away)
