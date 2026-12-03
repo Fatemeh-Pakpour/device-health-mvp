@@ -118,7 +118,7 @@ Measured on `devices.json` (240 devices).
 
 ## Testing: what I tested and why
 
-76 tests in 12 files (`npm test`). Pure functions get plain unit tests. User-visible behaviour gets React Testing Library + user-event tests that mock only `fetchDevices` and use a fresh query client with retries off. Layout is checked by eye.
+107 tests in 12 files (`npm test`). Pure functions get plain unit tests. User-visible behaviour gets React Testing Library + user-event tests that mock only `fetchDevices` and use a fresh query client with retries off. Layout is checked by eye.
 
 - **Triage rules** (`triage.test.ts`, `filters.test.ts`): they decide what Jonas sees first, and a silent mistake would send him to the wrong machine.
   - Only `open` counts.
