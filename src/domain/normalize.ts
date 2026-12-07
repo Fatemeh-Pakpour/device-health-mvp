@@ -1,6 +1,9 @@
 import type { Device, Issue } from '../api/types'
 import type { HealthDevice, HealthIssue, NormalizedSeverity } from './healthTypes'
 
+// The API types describe the backend contract, but the actual data contains exceptions. I normalize those exceptions 
+// in one place before caching the result, so components and ranking logic can work with a consistent model.
+
 const KNOWN_SEVERITIES: ReadonlySet<unknown> = new Set(['critical', 'warning', 'info'])
 const KNOWN_STATUSES: ReadonlySet<unknown> = new Set(['open', 'acknowledged', 'resolved'])
 

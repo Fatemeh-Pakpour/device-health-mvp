@@ -47,6 +47,8 @@ export function formatLastSeen(iso: string | null, now: number, options: FormatO
   const time = iso === null ? Number.NaN : Date.parse(iso)
   if (Number.isNaN(time)) return { kind: 'unavailable', text: 'Last seen unavailable' }
 
+  // Positive ahead: timestamp is in the future.
+  // Negative ahead: timestamp is in the past.
   const ahead = time - now
   if (ahead > CLOCK_SKEW_TOLERANCE_MS) {
     return { kind: 'future', text: formatDateTime(iso as string, options), note: 'Timestamp is in the future' }
