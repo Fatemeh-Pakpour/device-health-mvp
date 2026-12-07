@@ -4,7 +4,7 @@ import Container from '@mui/material/Container'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { DetailPanel, type PanelState } from '../components/DetailPanel'
 import { DeviceTable } from '../components/DeviceTable'
 import { NoMatchesState, NoOpenIssuesState } from '../components/EmptyStates'
@@ -86,11 +86,23 @@ export function App() {
   // A successful Retry removes the Retry button, so its focus goes to the search field, like "Clear filters" does.
   const retryButtonRef = useRestoreFocus(devicesQuery.isFetching, searchInputRef)
 
-  useEffect(() => {
-    if (focusRequest > 0) panelHeadingRef.current?.focus()
+  // Where the chosen row's button was on screen. Opening the panel narrows the table and its rows wrap,
+  // so the page is scrolled to put the row back where the user saw it.
+  const selectedRowPosition = useRef<{ button: HTMLElement; top: number } | null>(null)
+
+  // A layout effect, so the row is back in place before the browser paints.
+  useLayoutEffect(() => {
+    if (focusRequest === 0) return
+    const position = selectedRowPosition.current
+    selectedRowPosition.current = null
+    const shift = position?.button.isConnected ? position.button.getBoundingClientRect().top - position.top : 0
+    if (shift !== 0) window.scrollBy(0, shift)
+    panelHeadingRef.current?.focus()
   }, [focusRequest])
 
   function selectDevice(id: string) {
+    const button = document.getElementById(`device-${id}-button`)
+    selectedRowPosition.current = button && { button, top: button.getBoundingClientRect().top }
     setSelectedDeviceId(id)
     setFocusRequest((count) => count + 1)
   }
