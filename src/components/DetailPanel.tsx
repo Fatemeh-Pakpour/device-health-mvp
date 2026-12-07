@@ -139,12 +139,22 @@ export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProp
       id="device-detail-panel"
       aria-labelledby={HEADING_ID}
       variant="outlined"
-      sx={{ width: { xs: '100%', md: 400 }, flexShrink: 0, alignSelf: 'flex-start', overflow: 'hidden' }}
+      sx={{
+        width: { xs: '100%', md: 400 },
+        flexShrink: 0,
+        alignSelf: 'flex-start',
+        position: { md: 'sticky' },
+        top: { md: 16 },
+        maxHeight: { md: 'calc(100dvh - 32px)' },
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+      }}
     >
       <Stack
         direction="row"
         spacing={1}
-        sx={{ justifyContent: 'space-between', alignItems: 'flex-start', px: 2.5, py: 2, borderBottom: 1, borderColor: 'divider' }}
+        sx={{ flexShrink: 0, justifyContent: 'space-between', alignItems: 'flex-start', px: 2.5, py: 2, borderBottom: 1, borderColor: 'divider' }}
       >
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="overline" color="textSecondary" sx={{ display: 'block', lineHeight: 1.6, fontWeight: 600 }}>
@@ -184,7 +194,7 @@ export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProp
           <CloseGlyph />
         </IconButton>
       </Stack>
-      <Stack spacing={2} sx={{ px: 2.5, py: 2 }}>
+      <Stack spacing={2} sx={{ px: 2.5, py: 2, minHeight: 0, overflowY: { md: 'auto' } }}>
         {state.kind === 'device' ? (
           <DeviceDetails
             device={state.device}
