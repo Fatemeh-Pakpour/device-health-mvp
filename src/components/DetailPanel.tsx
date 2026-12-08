@@ -1,5 +1,6 @@
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
@@ -22,11 +23,43 @@ interface DetailPanelProps {
   now: number
   onClose: () => void
   headingRef: RefObject<HTMLHeadingElement | null>
+  acknowledge: AcknowledgeProps
+}
+
+/** Ids come from App's acknowledge request. While one is pending, every Acknowledge button ignores clicks. */
+export interface AcknowledgeProps {
+  pendingIssueId: string | null
+  failedIssueId: string | null
+  onAcknowledge: (issueId: string) => void
 }
 
 const HEADING_ID = 'device-detail-heading'
 
-function IssueItem({ issue }: { issue: HealthIssue }) {
+function AcknowledgeButton({ issue, acknowledge }: { issue: HealthIssue; acknowledge: AcknowledgeProps }) {
+  const busy = acknowledge.pendingIssueId !== null
+  const label =
+    acknowledge.pendingIssueId === issue.id
+      ? 'Acknowledging…'
+      : acknowledge.failedIssueId === issue.id
+        ? 'Try again'
+        : 'Acknowledge'
+  // aria-disabled, not disabled: a disabled button drops keyboard focus.
+  return (
+    <Button
+      variant="outlined"
+      size="small"
+      aria-disabled={busy || undefined}
+      onClick={() => {
+        if (!busy) acknowledge.onAcknowledge(issue.id)
+      }}
+      sx={{ alignSelf: 'flex-start', textTransform: 'none', fontWeight: 600 }}
+    >
+      {label}
+    </Button>
+  )
+}
+
+function IssueItem({ issue, acknowledge }: { issue: HealthIssue; acknowledge: AcknowledgeProps }) {
   const open = isOpen(issue)
   // Closed issues use the theme's secondary text colour (7.7:1 on white), not opacity, so the
   // severity chip keeps its full contrast. The written status label means colour is never the only cue.
@@ -68,6 +101,10 @@ function IssueItem({ issue }: { issue: HealthIssue }) {
       <Typography variant="caption" color="textSecondary">
         {formatDetectedAt(issue.detectedAt)}
       </Typography>
+      {open && acknowledge.failedIssueId === issue.id && (
+        <Alert severity="error">Couldn't acknowledge this issue.</Alert>
+      )}
+      {open && <AcknowledgeButton issue={issue} acknowledge={acknowledge} />}
     </Stack>
   )
 }
@@ -84,11 +121,13 @@ function DeviceDetails({
   hiddenByFilters,
   noOpenIssues,
   now,
+  acknowledge,
 }: {
   device: HealthDevice
   hiddenByFilters: boolean
   noOpenIssues: boolean
   now: number
+  acknowledge: AcknowledgeProps
 }) {
   return (
     <>
@@ -110,7 +149,7 @@ function DeviceDetails({
       {noOpenIssues && <Alert severity="info">This machine has no open issues, so it isn't in the list.</Alert>}
       <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {sortIssuesForDetail(device.issues).map((issue) => (
-          <IssueItem key={issue.id} issue={issue} />
+          <IssueItem key={issue.id} issue={issue} acknowledge={acknowledge} />
         ))}
       </Stack>
     </>
@@ -131,7 +170,7 @@ function CloseGlyph() {
   )
 }
 
-export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProps) {
+export function DetailPanel({ state, now, onClose, headingRef, acknowledge }: DetailPanelProps) {
   const heading = state.kind === 'device' ? displayAssetName(state.device) : 'This machine is no longer available'
   return (
     <Paper
@@ -201,6 +240,7 @@ export function DetailPanel({ state, now, onClose, headingRef }: DetailPanelProp
             hiddenByFilters={state.hiddenByFilters}
             noOpenIssues={state.noOpenIssues}
             now={now}
+            acknowledge={acknowledge}
           />
         ) : (
           <Typography variant="body2">It wasn't in the latest data from the server.</Typography>

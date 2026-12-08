@@ -12,6 +12,7 @@ import { LoadErrorState, LoadingRefreshButton, LoadingState } from '../component
 import { FilterBar } from '../components/FilterBar'
 import { RefreshStatus } from '../components/RefreshStatus'
 import { useRestoreFocus } from '../components/useRestoreFocus'
+import { useAcknowledgeIssue } from '../devices/useAcknowledgeIssue'
 import { useDevices } from '../devices/useDevices'
 import { EMPTY_FILTERS, matchesFilters, type Filters } from '../domain/filters'
 import type { HealthDevice } from '../domain/healthTypes'
@@ -85,6 +86,7 @@ export function App() {
   const panelHeadingRef = useRef<HTMLHeadingElement>(null)
   // A successful Retry removes the Retry button, so its focus goes to the search field, like "Clear filters" does.
   const retryButtonRef = useRestoreFocus(devicesQuery.isFetching, searchInputRef)
+  const acknowledgeMutation = useAcknowledgeIssue()
 
   // Where the chosen row's button was on screen. Opening the panel narrows the table and its rows wrap,
   // so the page is scrolled to put the row back where the user saw it.
@@ -113,6 +115,20 @@ export function App() {
       (selectedDeviceId && document.getElementById(`device-${selectedDeviceId}-button`)) || searchInputRef.current
     setSelectedDeviceId(null)
     returnTo?.focus()
+  }
+
+  function acknowledgeIssue(issueId: string) {
+    if (acknowledgeMutation.isPending || selectedDeviceId === null) return
+    acknowledgeMutation.mutate(
+      { deviceId: selectedDeviceId, issueId },
+      // The focused button disappears once the issue is no longer open, so keep keyboard users in the panel.
+      { onSuccess: () => panelHeadingRef.current?.focus() },
+    )
+  }
+  const acknowledge = {
+    pendingIssueId: acknowledgeMutation.isPending ? acknowledgeMutation.variables.issueId : null,
+    failedIssueId: acknowledgeMutation.isError ? acknowledgeMutation.variables.issueId : null,
+    onAcknowledge: acknowledgeIssue,
   }
 
   function clearFilters() {
@@ -197,7 +213,13 @@ export function App() {
                 />
               </Paper>
               {panelState && (
-                <DetailPanel state={panelState} now={now} onClose={closePanel} headingRef={panelHeadingRef} />
+                <DetailPanel
+                  state={panelState}
+                  now={now}
+                  onClose={closePanel}
+                  headingRef={panelHeadingRef}
+                  acknowledge={acknowledge}
+                />
               )}
             </Stack>
           </Stack>
