@@ -17,13 +17,13 @@ async function acknowledgeIssue({ deviceId, issueId }: AcknowledgeVariables): Pr
   return acknowledgeOnMockApi(deviceId, issueId)
 }
 
-function markAcknowledged(devices: HealthDevice[] | undefined, issueId: string): HealthDevice[] | undefined {
+function markAcknowledged(devices: HealthDevice[] | undefined, issueId: string, deviceId: string): HealthDevice[] | undefined {
   return devices?.map((device) =>
-    device.issues.some((issue) => issue.id === issueId)
+    deviceId === device.id && device.issues.some((issue) => issue.id === issueId)
       ? {
-          ...device,
-          issues: device.issues.map((issue) => (issue.id === issueId ? { ...issue, status: 'acknowledged' } : issue)),
-        }
+        ...device,
+        issues: device.issues.map((issue) => (issue.id === issueId ? { ...issue, status: 'acknowledged' } : issue)),
+      }
       : device,
   )
 }
@@ -38,8 +38,9 @@ export function useAcknowledgeIssue(): UseMutationResult<AcknowledgeResult, Erro
   return useMutation({
     mutationFn: acknowledgeIssue,
     networkMode: 'always',
-    onSuccess: ({ issueId }) => {
-      queryClient.setQueryData<HealthDevice[]>(DEVICES_QUERY_KEY, (devices) => markAcknowledged(devices, issueId))
+    // The API's reply has no deviceId, so it comes from the variables passed to mutate().
+    onSuccess: ({ issueId }, { deviceId }) => {
+      queryClient.setQueryData<HealthDevice[]>(DEVICES_QUERY_KEY, (devices) => markAcknowledged(devices, issueId, deviceId))
       void queryClient.invalidateQueries({ queryKey: DEVICES_QUERY_KEY })
     },
   })

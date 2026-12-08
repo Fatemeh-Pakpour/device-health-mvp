@@ -87,4 +87,22 @@ describe('App acknowledge', () => {
     expect(within(panel).queryByText("Couldn't acknowledge this issue.")).toBeNull()
     expect(acknowledgeIssueMock).toHaveBeenCalledTimes(2)
   })
+
+  // Regression: the cache update matched on issue id alone, so it also acknowledged another device's issue with the same id.
+  it('acknowledging an issue changes only that device when another device has an issue with the same id', async () => {
+    const [excavator, generator] = fleet()
+    fetchDevicesMock.mockResolvedValueOnce([excavator, { ...generator, issues: [makeIssue({ id: 'iss_t001' })] }])
+    // The reload is held, so what follows comes from the cache update alone.
+    fetchDevicesMock.mockReturnValueOnce(deferred<Device[]>().promise)
+    acknowledgeIssueMock.mockResolvedValueOnce({ issueId: 'iss_t001', acknowledgedAt: new Date().toISOString() })
+    const { user, panel } = await openExcavator()
+
+    await user.click(within(panel).getByRole('button', { name: 'Acknowledge' }))
+    await within(panel).findByText('Acknowledged')
+
+    await user.click(screen.getByRole('button', { name: GENERATOR }))
+    const generatorPanel = screen.getByRole('complementary', { name: GENERATOR })
+    within(generatorPanel).getByRole('button', { name: 'Acknowledge' })
+    expect(within(generatorPanel).queryByText('Acknowledged')).toBeNull()
+  })
 })
